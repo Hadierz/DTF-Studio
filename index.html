@@ -1,2527 +1,1642 @@
 <!DOCTYPE html>
 <html lang="id" data-theme="light">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#e6ebf4" />
-  <meta name="description" content="R•CODE DTF STUDIO — Studio Sablon DTF Profesional dengan AI Upscale 5K, Hapus Background, Raster Halftone LPI & Konversi Vector SVG." />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="R•CODE DTF" />
-  <title>R•CODE DTF STUDIO</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-
-  <style>
-    /* ==========================================================================
-       1. CLAYMORPHISM 3-LAYER TOKENS (PORCELAIN CLAY LIGHT & OBSIDIAN CLAY DARK)
-       ========================================================================== */
-    :root,
-    :root[data-theme="light"] {
-      --bg: #e6ebf4;
-      --surface: #eef2f9;
-      --pod: #f7faff;
-      --well: #dce3f0;
-      --ink: #1a2130;
-      --mute: #5f6c85;
-      --acc: #4f46e5;
-      --acc-2: #059669;
-      --sd: rgba(163, 177, 198, 0.65);
-      --sl: rgba(255, 255, 255, 0.92);
-      --rim: rgba(255, 255, 255, 0.85);
-      --chk1: #d4dceb;
-      --chk2: #edf2fa;
-
-      --clay-panel:
-        0 18px 36px -10px var(--sd),
-        inset 0 2px 3px var(--sl),
-        inset 0 -6px 14px rgba(142, 162, 196, 0.25);
-
-      --clay-pod:
-        0 10px 20px -6px var(--sd),
-        inset 0 2px 2.5px var(--sl),
-        inset 0 -4px 9px rgba(142, 162, 196, 0.2);
-
-      --clay-pill:
-        0 6px 14px -4px var(--sd),
-        inset 0 1.5px 2px var(--sl),
-        inset 0 -2.5px 6px rgba(142, 162, 196, 0.2);
-
-      --clay-well:
-        inset 5px 5px 11px rgba(142, 162, 196, 0.42),
-        inset -5px -5px 11px var(--sl);
-
-      --clay-well-sm:
-        inset 3px 3px 7px rgba(142, 162, 196, 0.36),
-        inset -3px -3px 7px var(--sl);
-
-      --clay-cta-primary:
-        0 10px 22px -6px rgba(79, 70, 229, 0.45),
-        inset 0 2px 3px rgba(199, 210, 254, 0.88),
-        inset 0 -4px 8px rgba(49, 46, 129, 0.4);
-
-      --clay-cta-emerald:
-        0 10px 22px -6px rgba(5, 150, 105, 0.4),
-        inset 0 2px 3px rgba(167, 243, 208, 0.88),
-        inset 0 -4px 8px rgba(6, 78, 59, 0.38);
-
-      --r-panel: 24px;
-      --r-pod: 18px;
-      --r-input: 14px;
-      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
-      color-scheme: light;
-    }
-
-    :root[data-theme="dark"] {
-      --bg: #13161f;
-      --surface: #1b202d;
-      --pod: #222838;
-      --well: #0f121a;
-      --ink: #eef2ff;
-      --mute: #8e9bb5;
-      --acc: #818cf8;
-      --acc-2: #34d399;
-      --sd: rgba(5, 7, 12, 0.78);
-      --sl: rgba(45, 53, 74, 0.45);
-      --rim: rgba(255, 255, 255, 0.07);
-      --chk1: #161a24;
-      --chk2: #202635;
-
-      --clay-panel:
-        0 20px 40px -12px var(--sd),
-        inset 0 1.5px 2px var(--sl),
-        inset 0 -6px 14px rgba(5, 7, 12, 0.72);
-
-      --clay-pod:
-        0 12px 24px -6px var(--sd),
-        inset 0 1.5px 2px var(--sl),
-        inset 0 -4px 9px rgba(5, 7, 12, 0.62);
-
-      --clay-pill:
-        0 6px 14px -4px var(--sd),
-        inset 0 1px 2px var(--sl),
-        inset 0 -2.5px 6px rgba(5, 7, 12, 0.58);
-
-      --clay-well:
-        inset 5px 5px 12px rgba(4, 6, 11, 0.85),
-        inset -4px -4px 10px rgba(45, 53, 74, 0.36);
-
-      --clay-well-sm:
-        inset 3px 3px 8px rgba(4, 6, 11, 0.8),
-        inset -3px -3px 7px rgba(45, 53, 74, 0.32);
-
-      --clay-cta-primary:
-        0 10px 22px -6px rgba(129, 140, 248, 0.38),
-        inset 0 2px 3px rgba(224, 231, 255, 0.55),
-        inset 0 -4px 8px rgba(49, 46, 129, 0.55);
-
-      --clay-cta-emerald:
-        0 10px 22px -6px rgba(52, 211, 153, 0.34),
-        inset 0 2px 3px rgba(209, 250, 229, 0.5),
-        inset 0 -4px 8px rgba(6, 78, 59, 0.5);
-
-      color-scheme: dark;
-    }
-
-    /* ==========================================================================
-       2. STRICT 100% FULL RESPONSIVE & ZERO HORIZONTAL OVERFLOW
-       ========================================================================== */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      min-width: 0;
-      max-width: 100%;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
-      width: 100%;
-      max-width: 100vw;
-      overflow-x: hidden;
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 12% 8%, rgba(79, 70, 229, 0.08) 0%, transparent 42%),
-        radial-gradient(circle at 88% 92%, rgba(5, 150, 105, 0.07) 0%, transparent 44%);
-      color: var(--ink);
-      font-family: var(--font-sans);
-      font-size: 14px;
-      line-height: 1.45;
-      transition: background-color 0.25s ease, color 0.25s ease;
-    }
-
-    .shell {
-      width: 100%;
-      max-width: 1480px;
-      margin: 0 auto;
-      padding: 12px 12px 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    @media (min-width: 768px) {
-      .shell {
-        padding: 16px 22px 32px;
-        gap: 18px;
-      }
-    }
-
-    /* ==========================================================================
-       3. CLEAN PROPORTIONAL HEADER (LOGO + TITLE + COMPACT THEME TOGGLE ONLY)
-       ========================================================================== */
-    header {
-      width: 100%;
-      background: var(--surface);
-      border-radius: var(--r-panel);
-      box-shadow: var(--clay-panel);
-      border: 1px solid var(--rim);
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      transition: background-color 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    @media (min-width: 768px) {
-      header {
-        padding: 12px 20px;
-        gap: 16px;
-      }
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      flex: 1 1 auto;
-      min-width: 0;
-    }
-
-    .brand-logo {
-      width: 46px;
-      height: 46px;
-      flex-shrink: 0;
-      filter: drop-shadow(0 5px 10px rgba(15, 23, 42, 0.18));
-      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    .brand-logo:hover {
-      transform: scale(1.06) rotate(-3deg);
-    }
-
-    .brand h1 {
-      margin: 0;
-      font-size: clamp(15px, 4.2vw, 21px);
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-      color: var(--ink);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    #themeToggle {
-      width: 38px;
-      height: 38px;
-      padding: 0;
-      border: 1px solid var(--rim);
-      border-radius: 50%;
-      background: var(--pod);
-      box-shadow: var(--clay-pill);
-      color: var(--ink);
-      display: inline-grid;
-      place-items: center;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, color 0.18s ease, background-color 0.25s ease;
-    }
-    #themeToggle:hover {
-      transform: translateY(-1px) rotate(12deg);
-      color: var(--acc);
-    }
-    #themeToggle:active {
-      transform: scale(0.93);
-      box-shadow: var(--clay-well-sm);
-    }
-
-    /* ==========================================================================
-       4. TACTILE CLAY BUTTONS, CHIPS & INPUTS
-       ========================================================================== */
-    .clay-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 10px 16px;
-      border: none;
-      border-radius: 999px;
-      background: var(--pod);
-      box-shadow: var(--clay-pill);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: transform 0.14s ease, box-shadow 0.16s ease, color 0.16s ease;
-      min-height: 42px;
-      white-space: nowrap;
-    }
-    .clay-btn:hover:not(:disabled) {
-      transform: translateY(-1px);
-      color: var(--acc);
-    }
-    .clay-btn:active:not(:disabled) {
-      transform: scale(0.97);
-      box-shadow: var(--clay-well-sm);
-    }
-
-    .clay-btn-primary {
-      background: linear-gradient(135deg, #4f46e5, #3730a3);
-      box-shadow: var(--clay-cta-primary);
-      color: #ffffff !important;
-    }
-    :root[data-theme="dark"] .clay-btn-primary {
-      background: linear-gradient(135deg, #818cf8, #4f46e5);
-      color: #ffffff !important;
-    }
-
-    .clay-btn-emerald {
-      background: linear-gradient(135deg, #059669, #047857);
-      box-shadow: var(--clay-cta-emerald);
-      color: #ffffff !important;
-    }
-    :root[data-theme="dark"] .clay-btn-emerald {
-      background: linear-gradient(135deg, #34d399, #059669);
-      color: #06281e !important;
-    }
-
-    .clay-chip {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      padding: 8px 10px;
-      border: none;
-      border-radius: 999px;
-      background: var(--pod);
-      box-shadow: var(--clay-pill);
-      color: var(--mute);
-      font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      min-height: 36px;
-      white-space: normal;
-      text-align: center;
-      line-height: 1.25;
-    }
-    .clay-chip:hover {
-      color: var(--ink);
-    }
-    .clay-chip.active,
-    .clay-chip[aria-pressed="true"] {
-      background: var(--well);
-      box-shadow: var(--clay-well-sm);
-      color: var(--acc);
-      font-weight: 800;
-    }
-
-    .clay-input {
-      width: 100%;
-      padding: 10px 12px;
-      border: none;
-      border-radius: var(--r-input);
-      background: var(--well);
-      box-shadow: var(--clay-well-sm);
-      color: var(--ink);
-      font-family: var(--font-mono);
-      font-size: 13px;
-      font-weight: 700;
-    }
-    .clay-input:focus {
-      outline: 2px solid var(--acc);
-      outline-offset: 2px;
-    }
-
-    input[type="range"].clay-range {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 10px;
-      border-radius: 999px;
-      background: var(--well);
-      box-shadow: var(--clay-well-sm);
-      cursor: pointer;
-    }
-    input[type="range"].clay-range::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--acc), var(--acc-2));
-      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.35), inset 0 2px 2px rgba(255, 255, 255, 0.85);
-      cursor: pointer;
-    }
-
-    .clay-switch {
-      position: relative;
-      display: inline-block;
-      width: 48px;
-      height: 26px;
-      flex-shrink: 0;
-    }
-    .clay-switch input { opacity: 0; width: 0; height: 0; }
-    .clay-switch-track {
-      position: absolute;
-      inset: 0;
-      border-radius: 999px;
-      background: var(--well);
-      box-shadow: var(--clay-well-sm);
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    .clay-switch-track::before {
-      content: "";
-      position: absolute;
-      width: 20px;
-      height: 20px;
-      left: 3px;
-      top: 3px;
-      border-radius: 50%;
-      background: var(--pod);
-      box-shadow: var(--clay-pill);
-      transition: 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    .clay-switch input:checked + .clay-switch-track::before {
-      transform: translateX(22px);
-      background: linear-gradient(135deg, var(--acc), var(--acc-2));
-    }
-
-    /* ==========================================================================
-       5. MAIN WORKSPACE & 3-STEP TAB BAR (100% FIT ON MOBILE)
-       ========================================================================== */
-    main {
-      width: 100%;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-      align-items: start;
-    }
-
-    @media (min-width: 980px) {
-      main {
-        grid-template-columns: 370px 1fr;
-        gap: 20px;
-      }
-    }
-
-    aside {
-      width: 100%;
-      background: var(--surface);
-      border-radius: var(--r-panel);
-      box-shadow: var(--clay-panel);
-      border: 1px solid var(--rim);
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      transition: background-color 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    @media (min-width: 768px) {
-      aside {
-        padding: 16px;
-        gap: 14px;
-      }
-    }
-
-    .tabs {
-      width: 100%;
-      background: var(--well);
-      box-shadow: var(--clay-well);
-      border-radius: 20px;
-      padding: 5px;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
-    }
-
-    .tab-btn {
-      width: 100%;
-      min-width: 0;
-      border: none;
-      background: transparent;
-      color: var(--mute);
-      font-family: inherit;
-      font-size: clamp(11px, 2.8vw, 12.5px);
-      font-weight: 700;
-      line-height: 1.25;
-      white-space: normal;
-      word-break: break-word;
-      text-align: center;
-      padding: 9px 5px;
-      border-radius: 15px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 44px;
-      transition: all 0.18s ease;
-    }
-    .tab-btn:hover {
-      color: var(--ink);
-    }
-    .tab-btn.active {
-      background: var(--pod);
-      box-shadow: var(--clay-pill);
-      color: var(--acc);
-      font-weight: 800;
-    }
-
-    .pane {
-      width: 100%;
-      display: none;
-      flex-direction: column;
-      gap: 12px;
-      animation: fadeSlide 0.2s ease;
-    }
-    .pane.active {
-      display: flex;
-    }
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .pod {
-      width: 100%;
-      background: var(--pod);
-      border-radius: var(--r-pod);
-      box-shadow: var(--clay-pod);
-      border: 1px solid var(--rim);
-      padding: 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      transition: background-color 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .pod-head {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .pod-head h2 {
-      margin: 0;
-      font-size: 13.5px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-    }
-
-    .drop {
-      width: 100%;
-      background: var(--well);
-      box-shadow: var(--clay-well);
-      border-radius: var(--r-pod);
-      padding: 16px 10px;
-      text-align: center;
-      cursor: pointer;
-      transition: transform 0.14s ease;
-    }
-    .drop:hover, .drop.over {
-      transform: scale(0.995);
-      outline: 2px dashed var(--acc);
-      outline-offset: -5px;
-    }
-
-    .drop-icon {
-      width: 46px;
-      height: 46px;
-      margin: 0 auto 8px;
-      border-radius: 50%;
-      background: var(--pod);
-      box-shadow: var(--clay-pill);
-      display: grid;
-      place-items: center;
-    }
-
-    .drop-title {
-      margin: 0 0 4px;
-      font-size: 12.5px;
-      font-weight: 800;
-      line-height: 1.35;
-      white-space: normal;
-      word-break: break-word;
-    }
-    .drop-sub {
-      margin: 0;
-      font-size: 11px;
-      color: var(--mute);
-      line-height: 1.35;
-      white-space: normal;
-      word-break: break-word;
-    }
-
-    .field {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .field-lbl {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--mute);
-    }
-    .mono-val {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--acc);
-      flex-shrink: 0;
-    }
-
-    .row {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .grid-2 {
-      width: 100%;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-    }
-    .grid-3 {
-      width: 100%;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
-    }
-    .grid-4 {
-      width: 100%;
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 6px;
-    }
-
-    .raster-btn {
-      width: 100%;
-      text-align: left;
-      border: none;
-      border-radius: 14px;
-      background: var(--surface);
-      box-shadow: var(--clay-pill);
-      padding: 10px 12px;
-      color: var(--ink);
-      font-family: inherit;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .raster-btn strong {
-      display: block;
-      font-size: 12.5px;
-      font-weight: 800;
-      line-height: 1.3;
-    }
-    .raster-btn span {
-      display: block;
-      font-size: 11px;
-      color: var(--mute);
-      margin-top: 2px;
-      line-height: 1.3;
-      white-space: normal;
-    }
-    .raster-btn[aria-pressed="true"] {
-      background: var(--well);
-      box-shadow: var(--clay-well-sm);
-    }
-    .raster-btn[aria-pressed="true"] strong {
-      color: var(--acc);
-    }
-
-    /* ==========================================================================
-       6. STAGE PREVIEW & BOTTOM RIP EXPORT BAR
-       ========================================================================== */
-    .stage {
-      width: 100%;
-      background: var(--surface);
-      border-radius: var(--r-panel);
-      box-shadow: var(--clay-panel);
-      border: 1px solid var(--rim);
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      transition: background-color 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    @media (min-width: 768px) {
-      .stage {
-        padding: 16px;
-        gap: 14px;
-      }
-    }
-
-    .bar {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .view-group {
-      background: var(--well);
-      box-shadow: var(--clay-well-sm);
-      border-radius: 999px;
-      padding: 4px;
-      display: inline-flex;
-      gap: 4px;
-      flex-wrap: wrap;
-    }
-
-    .view-btn {
-      border: none;
-      background: transparent;
-      color: var(--mute);
-      font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .view-btn.active {
-      background: var(--pod);
-      box-shadow: var(--clay-pill);
-      color: var(--acc);
-      font-weight: 800;
-    }
-
-    .shirt-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--pod);
-      box-shadow: var(--clay-pill);
-      padding: 5px 10px;
-      border-radius: 999px;
-      flex-wrap: wrap;
-    }
-    .shirt-lbl {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--mute);
-    }
-
-    .swatch {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      border: 2px solid #ffffff;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: transform 0.14s ease;
-    }
-    .swatch.active {
-      transform: scale(1.18);
-      outline: 2px solid var(--acc);
-      outline-offset: 2px;
-    }
-    .swatch-chk {
-      background: conic-gradient(var(--chk1) 25%, var(--chk2) 0 50%, var(--chk1) 0 75%, var(--chk2) 0) 0 0 / 10px 10px;
-    }
-    .swatch-pick {
-      width: 22px;
-      height: 22px;
-      border: none;
-      border-radius: 50%;
-      padding: 0;
-      background: transparent;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .zoom-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--pod);
-      box-shadow: var(--clay-pill);
-      padding: 5px 10px;
-      border-radius: 999px;
-    }
-    .zoom-group input[type="range"] {
-      width: 78px;
-    }
-
-    .viewport {
-      width: 100%;
-      position: relative;
-      min-height: 320px;
-      max-height: 68vh;
-      overflow: auto;
-      border-radius: 20px;
-      box-shadow: var(--clay-well);
-      background: conic-gradient(var(--chk1) 25%, var(--chk2) 0 50%, var(--chk1) 0 75%, var(--chk2) 0) 0 0 / 20px 20px;
-      padding: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    @media (min-width: 768px) {
-      .viewport {
-        min-height: 490px;
-        padding: 26px;
-      }
-    }
-
-    .art-frame {
-      position: relative;
-      display: inline-block;
-      line-height: 0;
-      border-radius: 8px;
-      box-shadow: 0 16px 38px rgba(15, 23, 42, 0.28);
-      user-select: none;
-      touch-action: pan-y;
-    }
-
-    .art-frame canvas,
-    #svg-box svg {
-      display: block;
-      max-width: 100%;
-      height: auto;
-      border-radius: 6px;
-    }
-
-    .before-layer {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      pointer-events: none;
-    }
-
-    .split-line {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 3px;
-      background: #ffffff;
-      box-shadow: 0 0 10px rgba(79, 70, 229, 0.75);
-      cursor: ew-resize;
-      z-index: 15;
-      transform: translateX(-50%);
-    }
-    .split-handle {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: var(--pod);
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.35), inset 0 2px 3px rgba(255, 255, 255, 0.95);
-      color: var(--acc);
-      font-weight: 800;
-      font-size: 13px;
-      display: grid;
-      place-items: center;
-    }
-
-    .badge-corner {
-      position: absolute;
-      top: 10px;
-      z-index: 12;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      background: rgba(15, 23, 42, 0.82);
-      backdrop-filter: blur(6px);
-      color: #ffffff;
-      pointer-events: none;
-    }
-    .badge-corner.left { left: 10px; }
-    .badge-corner.right { right: 10px; color: #00e676; }
-
-    .busy-pill {
-      position: absolute;
-      top: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 25;
-      display: none;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--pod);
-      box-shadow: var(--clay-panel);
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--acc);
-      white-space: nowrap;
-    }
-    .spin {
-      width: 14px;
-      height: 14px;
-      border: 2.5px solid rgba(79, 70, 229, 0.22);
-      border-top-color: var(--acc);
-      border-radius: 50%;
-      animation: rot 0.7s linear infinite;
-    }
-    @keyframes rot { to { transform: rotate(360deg); } }
-
-    .wand-pill {
-      position: absolute;
-      bottom: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 25;
-      display: none;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: var(--pod);
-      box-shadow: var(--clay-panel);
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--acc);
-      max-width: 92%;
-      text-align: center;
-    }
-
-    .footer-bar {
-      width: 100%;
-      background: var(--pod);
-      border-radius: var(--r-pod);
-      box-shadow: var(--clay-pod);
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .rip-meta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex: 1 1 220px;
-    }
-    .rip-check {
-      width: 34px;
-      height: 34px;
-      border-radius: 12px;
-      background: rgba(5, 150, 105, 0.14);
-      color: var(--acc-2);
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      font-size: 16px;
-      flex-shrink: 0;
-    }
-    .rip-meta strong {
-      display: block;
-      font-size: 12px;
-      font-weight: 800;
-      line-height: 1.3;
-    }
-    .rip-meta span {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--mute);
-      margin-top: 2px;
-      word-break: break-word;
-    }
-
-    .export-group {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      width: 100%;
-    }
-    @media (min-width: 640px) {
-      .export-group {
-        width: auto;
-      }
-    }
-    .export-group .clay-btn {
-      flex: 1 1 auto;
-    }
-
-    /* ==========================================================================
-       7. TOAST NOTIFICATION
-       ========================================================================== */
-    .toast {
-      position: fixed;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%) translateY(14px);
-      z-index: 70;
-      background: var(--pod);
-      box-shadow: var(--clay-panel);
-      border: 1px solid var(--rim);
-      color: var(--ink);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 800;
-      opacity: 0;
-      pointer-events: none;
-      max-width: 92vw;
-      text-align: center;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<meta name="description" content="R•CODE DTF STUDIO — Studio Sablon DTF Profesional: AI Upscale 5K, Hapus Background, Halftone LPI & Vector SVG">
+<title>R•CODE DTF STUDIO</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e4e9f2;
+  --surface:#eef2f9;
+  --surface-2:#f6f8fd;
+  --well:#dce2ee;
+  --ink:#172033;
+  --mute:#5d6b85;
+  --acc:#4f46e5;
+  --acc-2:#06b6d4;
+  --acc-ink:#ffffff;
+  --ok:#10b981;
+  --border:rgba(255,255,255,0.85);
+  --clay-panel:14px 14px 28px rgba(163,177,198,0.55),-14px -14px 28px rgba(255,255,255,0.92),inset 2px 2px 4px rgba(255,255,255,0.9),inset -3px -3px 6px rgba(163,177,198,0.28);
+  --clay-pod:8px 8px 16px rgba(163,177,198,0.42),-8px -8px 16px rgba(255,255,255,0.88),inset 1.5px 1.5px 3px rgba(255,255,255,0.85),inset -2px -2px 4px rgba(163,177,198,0.22);
+  --clay-pill:5px 5px 11px rgba(163,177,198,0.42),-5px -5px 11px rgba(255,255,255,0.88),inset 1px 1px 2px rgba(255,255,255,0.8);
+  --clay-well:inset 6px 6px 12px rgba(163,177,198,0.52),inset -6px -6px 12px rgba(255,255,255,0.88);
+  --clay-well-s:inset 3px 3px 7px rgba(163,177,198,0.48),inset -3px -3px 7px rgba(255,255,255,0.85);
+  --clay-cta:0 10px 22px rgba(79,70,229,0.34),inset 2px 2px 4px rgba(255,255,255,0.45),inset -2px -4px 6px rgba(30,27,75,0.35);
+  --chk1:#dfe5f0;
+  --chk2:#edf1f8;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#13161f;
+  --surface:#1b202d;
+  --surface-2:#222838;
+  --well:#10131b;
+  --ink:#f1f5fb;
+  --mute:#93a0b8;
+  --acc:#6366f1;
+  --acc-2:#22d3ee;
+  --acc-ink:#ffffff;
+  --ok:#34d399;
+  --border:rgba(255,255,255,0.08);
+  --clay-panel:14px 14px 28px rgba(6,8,13,0.78),-10px -10px 24px rgba(42,49,68,0.34),inset 1.5px 1.5px 3px rgba(255,255,255,0.09),inset -3px -3px 6px rgba(6,8,13,0.55);
+  --clay-pod:8px 8px 16px rgba(6,8,13,0.68),-6px -6px 14px rgba(42,49,68,0.28),inset 1px 1px 2px rgba(255,255,255,0.08),inset -2px -2px 4px rgba(6,8,13,0.48);
+  --clay-pill:5px 5px 10px rgba(6,8,13,0.65),-4px -4px 10px rgba(42,49,68,0.28),inset 1px 1px 2px rgba(255,255,255,0.07);
+  --clay-well:inset 6px 6px 12px rgba(6,8,13,0.78),inset -5px -5px 10px rgba(42,49,68,0.26);
+  --clay-well-s:inset 3px 3px 7px rgba(6,8,13,0.72),inset -3px -3px 6px rgba(42,49,68,0.24);
+  --clay-cta:0 10px 22px rgba(99,102,241,0.38),inset 2px 2px 4px rgba(255,255,255,0.28),inset -2px -4px 6px rgba(15,14,42,0.55);
+  --chk1:#161b26;
+  --chk2:#1e2433;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{
+  margin:0;
+  padding:0;
+  width:100%;
+  max-width:100%;
+  overflow-x:hidden;
+  background:var(--bg);
+  color:var(--ink);
+  font:500 14px/1.45 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  transition:background .25s ease,color .25s ease;
+}
+.shell{
+  width:100%;
+  max-width:1440px;
+  min-width:0;
+  margin:0 auto;
+  padding:14px 16px 26px;
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+/* HEADER */
+header.topbar{
+  width:100%;
+  min-width:0;
+  background:var(--surface);
+  border-radius:26px;
+  box-shadow:var(--clay-panel);
+  padding:12px 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-width:0;
+}
+.brand-badge{
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  flex:none;
+  position:relative;
+  box-shadow:var(--clay-pill);
+  overflow:hidden;
+  background:#ffffff;
+  display:grid;
+  place-items:center;
+}
+.brand-badge img,.brand-badge svg{
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+}
+.brand-title{
+  margin:0;
+  font-size:clamp(16px,3.8vw,21px);
+  font-weight:800;
+  letter-spacing:-0.02em;
+  line-height:1.15;
+  background:linear-gradient(135deg,var(--ink) 35%,var(--acc) 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.theme-btn{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  border:0;
+  flex:none;
+  background:var(--surface);
+  color:var(--ink);
+  box-shadow:var(--clay-pill);
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+.theme-btn:active{
+  transform:scale(0.94);
+  box-shadow:var(--clay-well-s);
+}
+.theme-btn svg{width:19px;height:19px;display:block}
+
+/* WORKSPACE GRID */
+main.workspace{
+  width:100%;
+  min-width:0;
+  display:grid;
+  grid-template-columns:390px minmax(0,1fr);
+  gap:18px;
+  align-items:start;
+}
+aside.dock{
+  width:100%;
+  min-width:0;
+  background:var(--surface);
+  border-radius:26px;
+  box-shadow:var(--clay-panel);
+  padding:16px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+/* 3-STEP TABS */
+.tabs{
+  width:100%;
+  min-width:0;
+  background:var(--well);
+  border-radius:20px;
+  box-shadow:var(--clay-well-s);
+  padding:5px;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:5px;
+}
+.tab{
+  width:100%;
+  min-width:0;
+  border:0;
+  border-radius:15px;
+  padding:9px 6px;
+  background:transparent;
+  color:var(--mute);
+  font:700 12px/1.25 inherit;
+  text-align:center;
+  cursor:pointer;
+  white-space:normal;
+  word-break:break-word;
+  transition:all .18s ease;
+}
+.tab[aria-selected="true"]{
+  background:var(--surface-2);
+  color:var(--acc);
+  box-shadow:var(--clay-pill);
+}
+.pane{
+  display:none;
+  flex-direction:column;
+  gap:14px;
+  min-width:0;
+}
+.pane.active{display:flex}
+
+/* CLAY PODS */
+.pod{
+  width:100%;
+  min-width:0;
+  background:var(--surface-2);
+  border-radius:20px;
+  box-shadow:var(--clay-pod);
+  padding:14px;
+  display:flex;
+  flex-direction:column;
+  gap:11px;
+}
+.pod-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  min-width:0;
+}
+.pod-head h2{
+  margin:0;
+  font-size:13.5px;
+  font-weight:800;
+  letter-spacing:-0.01em;
+}
+.hint{
+  margin:0;
+  font-size:12px;
+  color:var(--mute);
+}
+/* DROPZONE */
+.drop{
+  width:100%;
+  min-width:0;
+  background:var(--well);
+  border-radius:18px;
+  box-shadow:var(--clay-well);
+  padding:18px 12px;
+  text-align:center;
+  cursor:pointer;
+  border:1.5px dashed rgba(99,102,241,0.32);
+  transition:all .18s ease;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+}
+.drop:hover,.drop.over{
+  border-color:var(--acc);
+  transform:translateY(-1px);
+}
+.drop-icon{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  background:var(--surface-2);
+  box-shadow:var(--clay-pill);
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+}
+.drop-icon img,.drop-icon svg{width:100%;height:100%;display:block}
+.drop b{font-size:13px;font-weight:700;color:var(--ink)}
+.drop span{font-size:11.5px;color:var(--mute)}
+
+/* CONTROLS & PILLS */
+.chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  min-width:0;
+}
+.chip{
+  border:0;
+  border-radius:999px;
+  padding:7px 12px;
+  background:var(--surface);
+  color:var(--ink);
+  font:600 12px/1.2 inherit;
+  box-shadow:var(--clay-pill);
+  cursor:pointer;
+  transition:all .15s ease;
+}
+.chip:active{box-shadow:var(--clay-well-s)}
+.chip[aria-pressed="true"]{
+  background:linear-gradient(135deg,var(--acc),#6366f1);
+  color:var(--acc-ink);
+  box-shadow:var(--clay-cta);
+}
+.chip-sm{padding:5px 10px;font-size:11.5px}
+
+.grid2{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field label{font-size:11.5px;font-weight:600;color:var(--mute);display:flex;justify-content:space-between}
+input[type="number"],select{
+  width:100%;
+  min-width:0;
+  border:0;
+  border-radius:14px;
+  padding:9px 11px;
+  background:var(--well);
+  color:var(--ink);
+  font:700 13px/1.2 inherit;
+  box-shadow:var(--clay-well-s);
+}
+input[type="range"]{
+  width:100%;
+  accent-color:var(--acc);
+  cursor:pointer;
+  margin:2px 0;
+}
+input[type="color"]{
+  width:38px;
+  height:32px;
+  border:0;
+  border-radius:12px;
+  padding:3px;
+  background:var(--surface);
+  box-shadow:var(--clay-pill);
+  cursor:pointer;
+}
+/* PRESET CARDS */
+.cards{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:8px;
+}
+.pcard{
+  width:100%;
+  min-width:0;
+  text-align:left;
+  border:0;
+  border-radius:16px;
+  padding:10px 12px;
+  background:var(--surface);
+  color:var(--ink);
+  box-shadow:var(--clay-pill);
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  transition:all .15s ease;
+}
+.pcard[aria-pressed="true"]{
+  box-shadow:var(--clay-well-s);
+  outline:2px solid var(--acc);
+}
+.pcard b{display:block;font-size:12.5px;font-weight:700}
+.pcard span{display:block;font-size:11.5px;color:var(--mute)}
+.badge{
+  flex:none;
+  font-size:10.5px;
+  font-weight:800;
+  padding:4px 8px;
+  border-radius:999px;
+  background:var(--well);
+  color:var(--acc);
+}
+
+/* STAGE AREA */
+section.stage{
+  width:100%;
+  min-width:0;
+  background:var(--surface);
+  border-radius:26px;
+  box-shadow:var(--clay-panel);
+  padding:16px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.stage-bar{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  min-width:0;
+}
+.seg{
+  background:var(--well);
+  border-radius:999px;
+  padding:4px;
+  box-shadow:var(--clay-well-s);
+  display:inline-flex;
+  gap:4px;
+}
+.seg button{
+  border:0;
+  border-radius:999px;
+  padding:6px 12px;
+  background:transparent;
+  color:var(--mute);
+  font:700 12px/1.2 inherit;
+  cursor:pointer;
+}
+.seg button[aria-pressed="true"]{
+  background:var(--surface-2);
+  color:var(--acc);
+  box-shadow:var(--clay-pill);
+}
+.swatches{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.swatch{
+  width:26px;
+  height:26px;
+  border-radius:50%;
+  border:2px solid var(--border);
+  box-shadow:var(--clay-pill);
+  cursor:pointer;
+  padding:0;
+}
+.swatch.chk{
+  background:conic-gradient(#cbd5e1 25%,#ffffff 0 50%,#cbd5e1 0 75%,#ffffff 0) 0 0/10px 10px;
+}
+.swatch[aria-pressed="true"]{
+  outline:2.5px solid var(--acc);
+  outline-offset:2px;
+}
+.zoom-box{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:12px;
+  font-weight:700;
+  color:var(--mute);
+}
+.zoom-box input[type="range"]{width:96px}
+
+/* VIEWPORT WELL */
+.viewport{
+  width:100%;
+  min-width:0;
+  min-height:430px;
+  max-height:68vh;
+  overflow:auto;
+  border-radius:20px;
+  background:conic-gradient(var(--chk1) 25%,var(--chk2) 0 50%,var(--chk1) 0 75%,var(--chk2) 0) 0 0/22px 22px;
+  box-shadow:var(--clay-well);
+  padding:20px;
+  display:grid;
+  place-items:center;
+  position:relative;
+}
+.canvas-frame{
+  position:relative;
+  display:inline-block;
+  line-height:0;
+  border-radius:8px;
+  box-shadow:0 12px 30px rgba(0,0,0,0.22);
+  user-select:none;
+}
+.canvas-frame canvas,.canvas-frame svg{
+  display:block;
+  max-width:none;
+  height:auto;
+}
+#origLayer{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+}
+#splitLine{
+  position:absolute;
+  top:0;
+  bottom:0;
+  width:2px;
+  background:#ffffff;
+  box-shadow:0 0 8px rgba(0,0,0,0.65);
+  cursor:ew-resize;
+  z-index:5;
+}
+#splitHandle{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  background:var(--acc);
+  color:#fff;
+  font:800 12px/32px inherit;
+  text-align:center;
+  box-shadow:0 4px 12px rgba(0,0,0,0.35);
+  border:2px solid #fff;
+}
+#busyBadge{
+  position:absolute;
+  top:14px;
+  right:14px;
+  z-index:10;
+  padding:6px 14px;
+  border-radius:999px;
+  background:var(--surface-2);
+  color:var(--acc);
+  font:700 12px/1.2 inherit;
+  box-shadow:var(--clay-pill);
+  display:none;
+}
+#wandBanner{
+  position:absolute;
+  bottom:14px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:10;
+  padding:6px 14px;
+  border-radius:999px;
+  background:var(--acc);
+  color:#fff;
+  font:700 11.5px/1.2 inherit;
+  box-shadow:var(--clay-cta);
+  display:none;
+  white-space:nowrap;
+}
+
+/* EXPORT BAR */
+.export-bar{
+  width:100%;
+  min-width:0;
+  background:var(--surface-2);
+  border-radius:20px;
+  box-shadow:var(--clay-pod);
+  padding:12px 14px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.spec-info{
+  font-size:12px;
+  font-weight:700;
+  color:var(--mute);
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+}
+.dot-live{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--ok);
+  flex:none;
+}
+.export-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  align-items:center;
+}
+.btn-cta{
+  border:0;
+  border-radius:999px;
+  padding:11px 18px;
+  background:linear-gradient(135deg,var(--acc),#6366f1);
+  color:#ffffff;
+  font:800 13px/1.2 inherit;
+  box-shadow:var(--clay-cta);
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  transition:transform .15s ease;
+}
+.btn-cta:active{transform:scale(0.97)}
+
+@media(max-width:920px){
+  main.workspace{grid-template-columns:1fr}
+  .viewport{min-height:320px;max-height:56vh}
+}
+@media(max-width:480px){
+  .shell{padding:10px 10px 22px;gap:12px}
+  header.topbar{padding:10px 14px;border-radius:22px}
+  aside.dock,section.stage{padding:12px;border-radius:22px}
+  .tab{font-size:11px;padding:8px 4px}
+  .export-actions{width:100%}
+  .export-actions .btn-cta{flex:1;justify-content:center}
+}
+</style>
 </head>
 <body>
-
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
-  <div class="shell">
-
-    <!-- 1. CLEAN PROPORTIONAL HEADER -->
-    <header>
-      <div class="brand">
-        <!-- Precision Centered R•CODE — IMAGINATION — Circular SVG Logo -->
-        <svg class="brand-logo" viewBox="0 0 100 100" aria-label="R•CODE — IMAGINATION —">
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge" title="R•CODE — IMAGINATION —">
+        <img src="/icon-192.png" alt="R•CODE" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <svg style="display:none" viewBox="0 0 100 100" aria-hidden="true">
           <defs>
-            <linearGradient id="logoRing" x1="15%" y1="5%" x2="85%" y2="95%">
-              <stop offset="0%" stop-color="#0066ff"/>
-              <stop offset="45%" stop-color="#00d4b6"/>
-              <stop offset="100%" stop-color="#7cfc00"/>
+            <linearGradient id="rcRing" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0ea5e9"/>
+              <stop offset="50%" stop-color="#22c55e"/>
+              <stop offset="100%" stop-color="#06b6d4"/>
             </linearGradient>
-            <radialGradient id="logoDisc" cx="50%" cy="38%" r="58%">
+            <radialGradient id="rcBg" cx="50%" cy="45%" r="55%">
               <stop offset="0%" stop-color="#ffffff"/>
-              <stop offset="75%" stop-color="#f8fafc"/>
-              <stop offset="100%" stop-color="#e2e8f0"/>
+              <stop offset="80%" stop-color="#eef3f8"/>
+              <stop offset="100%" stop-color="#cbd5e1"/>
             </radialGradient>
-            <radialGradient id="logoDot" cx="35%" cy="30%" r="70%">
-              <stop offset="0%" stop-color="#5eead4"/>
-              <stop offset="50%" stop-color="#00d4b6"/>
-              <stop offset="100%" stop-color="#009688"/>
+            <radialGradient id="rcDot" cx="35%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#2dd4bf"/>
+              <stop offset="100%" stop-color="#0d9488"/>
             </radialGradient>
           </defs>
-          <circle cx="50" cy="50" r="48.5" fill="url(#logoRing)"/>
-          <circle cx="50" cy="50" r="45.2" fill="#ffffff"/>
-          <circle cx="50" cy="50" r="43.5" fill="url(#logoDisc)"/>
-          <g transform="translate(50, 50.5)">
-            <text x="-20.5" y="0" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-weight="900" font-size="16" fill="#0f172a">R</text>
-            <circle cx="-11.5" cy="-5.5" r="3.4" fill="url(#logoDot)"/>
-            <text x="11.5" y="0" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-weight="900" font-size="16" fill="#0f172a">CODE</text>
-          </g>
-          <line x1="16.5" y1="62.5" x2="23.5" y2="62.5" stroke="#0f172a" stroke-width="1" stroke-linecap="round"/>
-          <line x1="76.5" y1="62.5" x2="83.5" y2="62.5" stroke="#0f172a" stroke-width="1" stroke-linecap="round"/>
-          <text x="50" y="64.2" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-weight="800" font-size="4.6" letter-spacing="1.2" fill="#0f172a">IMAGI<tspan fill="#dc2626">N</tspan>ATION</text>
+          <circle cx="50" cy="50" r="48" fill="url(#rcRing)"/>
+          <circle cx="50" cy="50" r="44.5" fill="url(#rcBg)"/>
+          <text x="50" y="53" text-anchor="middle" font-family="Arial Black,sans-serif" font-weight="900" font-size="19" fill="#0f172a" letter-spacing="-0.5">R&#160;&#160;CODE</text>
+          <circle cx="31.2" cy="46.5" r="4.3" fill="url(#rcDot)"/>
+          <line x1="15" y1="62" x2="23" y2="62" stroke="#334155" stroke-width="1.3"/>
+          <text x="50" y="64.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="6.4" fill="#1e293b" letter-spacing="1.8">IMAGI<tspan fill="#dc2626">N</tspan>ATION</text>
+          <line x1="77" y1="62" x2="85" y2="62" stroke="#334155" stroke-width="1.3"/>
         </svg>
+      </div>
+      <h1 class="brand-title">R•CODE DTF STUDIO</h1>
+    </div>
+    <button class="theme-btn" id="themeToggle" type="button" aria-label="Ganti Tema Warna" title="Porcelain / Obsidian Clay">
+      <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      <svg id="iconSun" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+    </button>
+  </header>
 
-        <h1>R•CODE DTF STUDIO</h1>
+  <main class="workspace">
+    <aside class="dock">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" aria-selected="true" data-tab="t1">1. Desain &amp; Ukuran</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="t2">2. AI &amp; Hapus BG</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="t3">3. Halftone &amp; SVG</button>
       </div>
 
-      <!-- Compact Circular Claymorphism Theme Toggle Button -->
-      <button type="button" id="themeToggle" aria-label="Ganti Tema Terang atau Gelap" title="Ganti Tema">
-        <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-        </svg>
-        <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:none;" aria-hidden="true">
-          <circle cx="12" cy="12" r="4"/>
-          <path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
-        </svg>
-      </button>
-    </header>
-
-    <!-- 2. MAIN WORKSPACE -->
-    <main>
-
-      <!-- LEFT WORKFLOW DOCK (3-STEP TABS) -->
-      <aside aria-label="Panel Kontrol Studio">
-
-        <nav class="tabs" role="tablist">
-          <button type="button" class="tab-btn active" data-pane="pane-1" role="tab" aria-selected="true">1. Desain &amp; Ukuran</button>
-          <button type="button" class="tab-btn" data-pane="pane-2" role="tab" aria-selected="false">2. AI &amp; Hapus BG</button>
-          <button type="button" class="tab-btn" data-pane="pane-3" role="tab" aria-selected="false">3. Halftone &amp; SVG</button>
-        </nav>
-
-        <!-- TAB 1: DESAIN & UKURAN -->
-        <section id="pane-1" class="pane active">
-          <div class="pod">
-            <div class="pod-head">
-              <h2>Sumber Desain</h2>
-              <button type="button" id="btn-reset-sample" class="clay-chip" style="padding:5px 10px;min-height:28px;font-size:11px;">↻ Sampel Default</button>
-            </div>
-
-            <div id="dropzone" class="drop" tabindex="0" role="button" aria-label="Unggah atau seret gambar desain">
-              <div class="drop-icon">
-                <svg width="32" height="32" viewBox="0 0 100 100" aria-hidden="true">
-                  <defs>
-                    <linearGradient id="dRing" x1="15%" y1="5%" x2="85%" y2="95%">
-                      <stop offset="0%" stop-color="#0066ff"/>
-                      <stop offset="45%" stop-color="#00d4b6"/>
-                      <stop offset="100%" stop-color="#7cfc00"/>
-                    </linearGradient>
-                  </defs>
-                  <circle cx="50" cy="50" r="48" fill="url(#dRing)"/>
-                  <circle cx="50" cy="50" r="43.5" fill="#ffffff"/>
-                  <g transform="translate(50, 50.5)">
-                    <text x="-20.5" y="0" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-weight="900" font-size="16" fill="#0f172a">R</text>
-                    <circle cx="-11.5" cy="-5.5" r="3.4" fill="#00d4b6"/>
-                    <text x="11.5" y="0" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-weight="900" font-size="16" fill="#0f172a">CODE</text>
-                  </g>
-                  <line x1="16.5" y1="62.5" x2="23.5" y2="62.5" stroke="#0f172a" stroke-width="1" stroke-linecap="round"/>
-                  <line x1="76.5" y1="62.5" x2="83.5" y2="62.5" stroke="#0f172a" stroke-width="1" stroke-linecap="round"/>
-                  <text x="50" y="64.2" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-weight="800" font-size="4.6" letter-spacing="1.2" fill="#0f172a">IMAGI<tspan fill="#dc2626">N</tspan>ATION</text>
-                </svg>
-              </div>
-              <p id="drop-title" class="drop-title">Sampel Cyber Tiger R•CODE (760 × 760 px)</p>
-              <p class="drop-sub">Ketuk, seret file ke sini, atau tempel (Ctrl+V)</p>
-            </div>
-            <input id="file-input" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+      <!-- TAB 1: DESAIN & UKURAN -->
+      <div class="pane active" id="t1">
+        <div class="pod">
+          <div class="pod-head">
+            <h2>Sumber Desain</h2>
+            <button class="chip chip-sm" id="btnSample" type="button">&#8635; Sampel Default</button>
           </div>
-
-          <div class="pod">
-            <div class="pod-head">
-              <h2>Upscale AI 5K &amp; Ukuran Fisik</h2>
+          <div class="drop" id="drop" tabindex="0" role="button" aria-label="Unggah desain">
+            <div class="drop-icon">
+              <img src="/icon-192.png" alt="" onerror="this.style.display='none'">
             </div>
+            <b id="dropLabel">Sampel Cyber Tiger R•CODE (760 &times; 760 px)</b>
+            <span>Klik, seret file, atau Ctrl+V (PNG, JPG, WebP)</span>
+          </div>
+          <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+        </div>
 
+        <div class="pod">
+          <div class="pod-head">
+            <h2>Upscale AI hingga 5K</h2>
+          </div>
+          <div class="chips" id="upscaleChips">
+            <button class="chip" type="button" data-up="orig" aria-pressed="false">Original</button>
+            <button class="chip" type="button" data-up="2k" aria-pressed="true">2K</button>
+            <button class="chip" type="button" data-up="4k" aria-pressed="false">4K</button>
+            <button class="chip" type="button" data-up="5k" aria-pressed="false">5K</button>
+          </div>
+          <div class="grid2">
             <div class="field">
-              <span class="field-lbl"><span>Resolusi Upscale Cepat</span></span>
-              <div class="grid-4">
-                <button type="button" class="clay-chip res-btn" data-res="orig">Original</button>
-                <button type="button" class="clay-chip res-btn" data-res="2k">2K</button>
-                <button type="button" class="clay-chip res-btn" data-res="4k">4K</button>
-                <button type="button" class="clay-chip res-btn" data-res="5k">5K</button>
-              </div>
+              <label for="cm">Lebar Cetak (cm)</label>
+              <input id="cm" type="number" min="1" max="100" step="0.1" value="21">
             </div>
-
-            <div class="grid-2">
-              <div class="field">
-                <label class="field-lbl" for="inp-cm"><span>Lebar (cm)</span></label>
-                <input id="inp-cm" class="clay-input" type="number" min="1" max="100" step="0.1" value="21" />
-              </div>
-              <div class="field">
-                <label class="field-lbl" for="inp-dpi"><span>Kerapatan (DPI)</span></label>
-                <input id="inp-dpi" class="clay-input" type="number" min="72" max="1200" step="1" value="300" />
-              </div>
-            </div>
-
-            <div class="row">
-              <button type="button" class="clay-chip cm-btn active" data-cm="21">A4 (21cm)</button>
-              <button type="button" class="clay-chip cm-btn" data-cm="29.7">A3 (29.7cm)</button>
-              <button type="button" class="clay-chip dpi-btn" data-dpi="150">150 DPI</button>
-              <button type="button" class="clay-chip dpi-btn active" data-dpi="300">300 DPI</button>
-              <button type="button" class="clay-chip dpi-btn" data-dpi="600">600 DPI</button>
+            <div class="field">
+              <label for="dpi">Kerapatan (DPI)</label>
+              <input id="dpi" type="number" min="72" max="1200" value="300">
             </div>
           </div>
-        </section>
-
-        <!-- TAB 2: AI & HAPUS BG -->
-        <section id="pane-2" class="pane">
-          <div class="pod">
-            <div class="pod-head">
-              <h2>AI Image Enhancement</h2>
-              <label class="clay-switch" title="Aktifkan AI Enhancement">
-                <input type="checkbox" id="chk-enhance" checked />
-                <span class="clay-switch-track"></span>
-              </label>
-            </div>
-
-            <div class="grid-2">
-              <button type="button" class="clay-chip ai-preset active" data-preset="dtf">Auto DTF</button>
-              <button type="button" class="clay-chip ai-preset" data-preset="anime">Anime</button>
-              <button type="button" class="clay-chip ai-preset" data-preset="photo">Foto HD</button>
-              <button type="button" class="clay-chip ai-preset" data-preset="reset">Normal</button>
-            </div>
-
-            <div class="field">
-              <label class="field-lbl" for="rng-sharpen">
-                <span>Ketajaman (Unsharp Mask)</span>
-                <span id="val-sharpen" class="mono-val">50%</span>
-              </label>
-              <input id="rng-sharpen" class="clay-range" type="range" min="0" max="100" value="50" />
-            </div>
-
-            <div class="field">
-              <label class="field-lbl" for="rng-clarity">
-                <span>Detail &amp; Clarity</span>
-                <span id="val-clarity" class="mono-val">+22</span>
-              </label>
-              <input id="rng-clarity" class="clay-range" type="range" min="-50" max="100" value="22" />
-            </div>
-
-            <div class="field">
-              <label class="field-lbl" for="rng-vibrance">
-                <span>Saturasi &amp; Vibrance</span>
-                <span id="val-vibrance" class="mono-val">+25</span>
-              </label>
-              <input id="rng-vibrance" class="clay-range" type="range" min="-50" max="100" value="25" />
-            </div>
-
-            <div class="field">
-              <label class="field-lbl" for="rng-denoise">
-                <span>Reduksi Noise (Denoise)</span>
-                <span id="val-denoise" class="mono-val">15%</span>
-              </label>
-              <input id="rng-denoise" class="clay-range" type="range" min="0" max="100" value="15" />
-            </div>
+          <div class="chips" id="sizeChips">
+            <button class="chip chip-sm" type="button" data-cm="21">A4 (21cm)</button>
+            <button class="chip chip-sm" type="button" data-cm="29.7">A3 (29.7cm)</button>
+            <button class="chip chip-sm" type="button" data-dpi="150">150 DPI</button>
+            <button class="chip chip-sm" type="button" data-dpi="300">300 DPI</button>
+            <button class="chip chip-sm" type="button" data-dpi="600">600 DPI</button>
           </div>
+          <p class="hint">Batas aman otomatis 36 MP agar tetap ringan di HP &amp; PC.</p>
+        </div>
+      </div>
 
-          <div class="pod">
-            <div class="pod-head">
-              <h2>Hapus Background &amp; Knockout</h2>
-            </div>
-
-            <div class="grid-3">
-              <button type="button" class="clay-chip bg-btn" data-bg="none" aria-pressed="false">Utuh</button>
-              <button type="button" class="clay-chip bg-btn" data-bg="flood" aria-pressed="false">Auto Hapus BG</button>
-              <button type="button" class="clay-chip bg-btn" data-bg="wand" aria-pressed="false">Magic Wand</button>
-            </div>
-            <div class="grid-2">
-              <button type="button" class="clay-chip bg-btn active" data-bg="black" aria-pressed="true">Hapus Hitam</button>
-              <button type="button" class="clay-chip bg-btn" data-bg="white" aria-pressed="false">Hapus Putih</button>
-            </div>
-
-            <div class="field">
-              <label class="field-lbl" for="rng-reach">
-                <span>Jangkauan Hapus</span>
-                <span id="val-reach" class="mono-val">16%</span>
-              </label>
-              <input id="rng-reach" class="clay-range" type="range" min="0" max="60" value="16" />
-            </div>
-
-            <div class="field">
-              <label class="field-lbl" for="rng-feather">
-                <span>Pelembut Tepi (Feather)</span>
-                <span id="val-feather" class="mono-val">8%</span>
-              </label>
-              <input id="rng-feather" class="clay-range" type="range" min="1" max="25" value="8" />
-            </div>
-
-            <div id="wand-bar" style="display:none;" class="grid-2">
-              <button type="button" id="btn-wand-active" class="clay-chip active">🪄 Klik Kanvas</button>
-              <button type="button" id="btn-wand-reset" class="clay-chip">↺ Reset Titik</button>
-            </div>
+      <!-- TAB 2: AI & HAPUS BG -->
+      <div class="pane" id="t2">
+        <div class="pod">
+          <div class="pod-head">
+            <h2>AI Image Enhancement</h2>
           </div>
-        </section>
-
-        <!-- TAB 3: HALFTONE & SVG -->
-        <section id="pane-3" class="pane">
-          <div class="pod">
-            <div class="pod-head">
-              <h2>Raster Halftone DTF (LPI Labs)</h2>
-            </div>
-
-            <div style="display:flex;flex-direction:column;gap:8px;">
-              <button type="button" class="raster-btn" data-raster="smooth" aria-pressed="true">
-                <strong>Halus — Gradasi &amp; Foto</strong>
-                <span>Tanpa titik raster, menjaga detail gradasi lembut.</span>
-              </button>
-              <button type="button" class="raster-btn" data-raster="solid" aria-pressed="false">
-                <strong>DTF Solid — Tepi Tegas</strong>
-                <span>Alpha tajam tanpa semi-transparan, aman untuk teks.</span>
-              </button>
-              <button type="button" class="raster-btn" data-raster="fine" aria-pressed="false">
-                <strong>Halftone 45 LPI</strong>
-                <span>Titik 45 LPI lembut di permukaan kain kaos.</span>
-              </button>
-              <button type="button" class="raster-btn" data-raster="classic" aria-pressed="false">
-                <strong>Klasik 35 LPI</strong>
-                <span>Titik bulat 35 LPI sudut 15°, nuansa sablon klasik.</span>
-              </button>
-              <button type="button" class="raster-btn" data-raster="bold" aria-pressed="false">
-                <strong>Berani 25 LPI</strong>
-                <span>Titik besar 25 LPI tegas dan bergaya vintage.</span>
-              </button>
-            </div>
-
-            <div class="grid-3">
-              <div class="field">
-                <label class="field-lbl" for="inp-lpi"><span>LPI</span></label>
-                <input id="inp-lpi" class="clay-input" type="number" min="10" max="120" value="45" />
-              </div>
-              <div class="field">
-                <label class="field-lbl" for="inp-angle"><span>Sudut (°)</span></label>
-                <input id="inp-angle" class="clay-input" type="number" min="0" max="90" value="45" />
-              </div>
-              <div class="field">
-                <label class="field-lbl" for="sel-shape"><span>Bentuk Titik</span></label>
-                <select id="sel-shape" class="clay-input" style="padding:10px 6px;">
-                  <option value="round">Bulat</option>
-                  <option value="square">Kotak</option>
-                  <option value="diamond">Belah Ketupat</option>
-                </select>
-              </div>
-            </div>
+          <div class="chips" id="aiPresets">
+            <button class="chip chip-sm" type="button" data-ai="dtf" aria-pressed="true">Auto DTF Pro</button>
+            <button class="chip chip-sm" type="button" data-ai="anime" aria-pressed="false">Anime Tegas</button>
+            <button class="chip chip-sm" type="button" data-ai="photo" aria-pressed="false">Foto HD</button>
+            <button class="chip chip-sm" type="button" data-ai="off" aria-pressed="false">Reset</button>
           </div>
+          <div class="field">
+            <label for="sharp">Ketajaman (Unsharp Mask) <span id="sharpV">45%</span></label>
+            <input id="sharp" type="range" min="0" max="100" value="45">
+          </div>
+          <div class="field">
+            <label for="clarity">Clarity &amp; Detail <span id="clarityV">25%</span></label>
+            <input id="clarity" type="range" min="0" max="100" value="25">
+          </div>
+          <div class="field">
+            <label for="vibrance">Vibrance Warna <span id="vibranceV">20%</span></label>
+            <input id="vibrance" type="range" min="0" max="100" value="20">
+          </div>
+          <div class="field">
+            <label for="denoise">Denoise (Haluskan Bintik) <span id="denoiseV">10%</span></label>
+            <input id="denoise" type="range" min="0" max="100" value="10">
+          </div>
+        </div>
 
-          <div class="pod">
-            <div class="pod-head">
-              <h2>Konversi Vector (.SVG)</h2>
-            </div>
+        <div class="pod">
+          <div class="pod-head">
+            <h2>Background Removal &amp; Knockout</h2>
+          </div>
+          <div class="chips" id="koChips">
+            <button class="chip chip-sm" type="button" data-ko="none" aria-pressed="false">Utuh</button>
+            <button class="chip chip-sm" type="button" data-ko="auto" aria-pressed="false">Auto Hapus BG</button>
+            <button class="chip chip-sm" type="button" data-ko="wand" aria-pressed="false">Magic Wand</button>
+            <button class="chip chip-sm" type="button" data-ko="black" aria-pressed="true">Hapus Hitam</button>
+            <button class="chip chip-sm" type="button" data-ko="white" aria-pressed="false">Hapus Putih</button>
+          </div>
+          <div class="field">
+            <label for="reach">Jangkauan / Toleransi Hapus <span id="reachV">15%</span></label>
+            <input id="reach" type="range" min="0" max="60" value="15">
+          </div>
+          <p class="hint" id="koHint">Hapus Hitam menghilangkan piksel gelap agar tidak menumpuk di kaos hitam.</p>
+        </div>
+      </div>
 
-            <div class="field">
-              <label class="field-lbl" for="rng-vec-colors">
-                <span>Jumlah Warna Vector</span>
-                <span id="val-vec-colors" class="mono-val">8 Warna</span>
-              </label>
-              <input id="rng-vec-colors" class="clay-range" type="range" min="4" max="24" value="8" />
-            </div>
-
-            <div class="field">
-              <label class="field-lbl" for="rng-vec-detail">
-                <span>Presisi Path Tracing</span>
-                <span id="val-vec-detail" class="mono-val">Tinggi</span>
-              </label>
-              <input id="rng-vec-detail" class="clay-range" type="range" min="1" max="3" value="2" />
-            </div>
-
-            <button type="button" id="btn-gen-svg" class="clay-btn clay-btn-emerald" style="width:100%;">
-              ✒️ Generate &amp; Pratinjau .SVG
+      <!-- TAB 3: HALFTONE & SVG -->
+      <div class="pane" id="t3">
+        <div class="pod">
+          <div class="pod-head">
+            <h2>Raster Halftone DTF (LPI Labs)</h2>
+          </div>
+          <div class="cards" id="rasterPresets">
+            <button class="pcard" type="button" data-p="smooth" aria-pressed="false">
+              <div><b>Halus</b><span>Tanpa titik, cocok untuk foto &amp; gradasi.</span></div>
+              <span class="badge">SMOOTH</span>
+            </button>
+            <button class="pcard" type="button" data-p="solid" aria-pressed="false">
+              <div><b>DTF Solid</b><span>Tepi tegas tanpa semi-transparan, aman untuk teks.</span></div>
+              <span class="badge">SOLID</span>
+            </button>
+            <button class="pcard" type="button" data-p="fine" aria-pressed="true">
+              <div><b>Halftone Halus</b><span>Titik 45 LPI, lembut menyatu di kain.</span></div>
+              <span class="badge">45 LPI</span>
+            </button>
+            <button class="pcard" type="button" data-p="classic" aria-pressed="false">
+              <div><b>Klasik</b><span>Titik bulat 35 LPI, nuansa sablon manual.</span></div>
+              <span class="badge">35 LPI</span>
+            </button>
+            <button class="pcard" type="button" data-p="bold" aria-pressed="false">
+              <div><b>Berani</b><span>Titik besar 25 LPI, vintage &amp; sirkulasi udara kaos.</span></div>
+              <span class="badge">25 LPI</span>
             </button>
           </div>
-        </section>
 
-      </aside>
-
-      <!-- RIGHT STAGE VIEWPORT -->
-      <section class="stage" aria-label="Area Pratinjau Desain">
-
-        <div class="bar">
-          <!-- Mode Tampilan -->
-          <div class="view-group" role="group" aria-label="Mode Tampilan">
-            <button type="button" class="view-btn active" data-view="split">◫ Split</button>
-            <button type="button" class="view-btn" data-view="after">Sesudah</button>
-            <button type="button" class="view-btn" data-view="before">Sebelum</button>
-            <button type="button" class="view-btn" data-view="vector">Vector SVG</button>
+          <div class="grid2">
+            <div class="field">
+              <label for="lpi">Kerapatan LPI</label>
+              <input id="lpi" type="number" min="10" max="120" value="45">
+            </div>
+            <div class="field">
+              <label for="ang">Sudut Raster (&deg;)</label>
+              <input id="ang" type="number" min="0" max="90" value="45">
+            </div>
           </div>
-
-          <!-- Warna Kaos (Pratinjau Saja) -->
-          <div class="shirt-group" title="Simulasi warna kaos hanya untuk pratinjau, tidak ikut terunduh">
-            <span class="shirt-lbl">Kaos:</span>
-            <button type="button" class="swatch swatch-chk" data-shirt="transparent" title="Transparan"></button>
-            <button type="button" class="swatch active" data-shirt="#111111" style="background:#111111;" title="Hitam"></button>
-            <button type="button" class="swatch" data-shirt="#ffffff" style="background:#ffffff;" title="Putih"></button>
-            <button type="button" class="swatch" data-shirt="#1e293b" style="background:#1e293b;" title="Navy"></button>
-            <button type="button" class="swatch" data-shirt="#7f1d1d" style="background:#7f1d1d;" title="Marun"></button>
-            <button type="button" class="swatch" data-shirt="#064e3b" style="background:#064e3b;" title="Hijau"></button>
-            <input type="color" id="inp-shirt-color" class="swatch-pick" value="#111111" title="Pilih Warna Kaos" />
-          </div>
-
-          <!-- Zoom Controls -->
-          <div class="zoom-group">
-            <span class="shirt-lbl">Zoom</span>
-            <input type="range" id="rng-zoom" class="clay-range" min="10" max="300" value="100" aria-label="Zoom pratinjau" />
-            <span id="val-zoom" class="mono-val" style="min-width:36px;text-align:right;">100%</span>
-            <button type="button" id="btn-zoom-fit" class="clay-chip" style="padding:3px 9px;min-height:24px;font-size:11px;">Fit</button>
+          <div class="field">
+            <label for="shape">Bentuk Titik Halftone</label>
+            <select id="shape">
+              <option value="round">Bulat (Round)</option>
+              <option value="square">Kotak (Square)</option>
+              <option value="diamond">Belah Ketupat (Diamond)</option>
+            </select>
           </div>
         </div>
 
-        <!-- Recessed Clay Viewport Well -->
-        <div id="viewport" class="viewport">
-          <div id="busy-pill" class="busy-pill" role="status">
-            <div class="spin"></div>
-            <span>Memproses...</span>
+        <div class="pod">
+          <div class="pod-head">
+            <h2>Konversi ke Vector (.SVG)</h2>
           </div>
-
-          <div id="wand-pill" class="wand-pill">
-            <span>🪄 Klik warna background pada gambar</span>
-            <button type="button" id="btn-wand-done" class="clay-chip" style="padding:3px 10px;min-height:24px;font-size:11px;">Selesai</button>
+          <div class="field">
+            <label for="vecColors">Jumlah Warna Vector <span id="vecColorsV">6 Warna</span></label>
+            <input id="vecColors" type="range" min="2" max="12" value="6">
           </div>
-
-          <div id="art-frame" class="art-frame" style="background:#111111;">
-            <span id="tag-before" class="badge-corner left">SEBELUM</span>
-            <span id="tag-after" class="badge-corner right">SESUDAH</span>
-
-            <canvas id="canvas-out"></canvas>
-            <div id="svg-box" style="display:none;"></div>
-
-            <div id="before-layer" class="before-layer" style="clip-path: inset(0 50% 0 0);">
-              <canvas id="canvas-before"></canvas>
-            </div>
-
-            <div id="split-line" class="split-line" style="left:50%;" role="slider" aria-label="Geser perbandingan" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-              <div class="split-handle">⇄</div>
-            </div>
+          <div class="chips">
+            <button class="chip" id="btnVecPreview" type="button" aria-pressed="false">Pratinjau Vector</button>
+            <button class="chip" id="btnDlSvg" type="button">&#8595; Unduh .SVG</button>
           </div>
         </div>
+      </div>
+    </aside>
 
-        <!-- Bottom RIP Print Spec & Export Bar -->
-        <div class="footer-bar">
-          <div class="rip-meta">
-            <div class="rip-check">✓</div>
-            <div>
-              <strong>Siap Software RIP DTF (Acrorip / Cadlink / Maintop)</strong>
-              <span id="rip-info">2480 × 2480 px · 21.0 × 21.0 cm @ 300 DPI</span>
-            </div>
-          </div>
-
-          <div class="export-group">
-            <button type="button" id="btn-dl-png" class="clay-btn clay-btn-primary">↓ Unduh PNG</button>
-            <button type="button" id="btn-dl-svg" class="clay-btn clay-btn-emerald">↓ Unduh SVG</button>
-          </div>
+    <!-- PREVIEW STAGE -->
+    <section class="stage">
+      <div class="stage-bar">
+        <div class="seg" role="group" aria-label="Mode Pratinjau">
+          <button type="button" data-view="split" aria-pressed="true">Split Geser</button>
+          <button type="button" data-view="after" aria-pressed="false">Sesudah</button>
+          <button type="button" data-view="before" aria-pressed="false">Sebelum</button>
         </div>
 
-      </section>
-
-    </main>
-  </div>
-
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      'use strict';
-
-      const $ = (id) => document.getElementById(id);
-      const clamp = (val, min, max) => Math.min(max, Math.max(min, val));
-
-      /* ========================================================================
-         1. SAFE STORAGE & WORKING PORCELAIN / OBSIDIAN THEME TOGGLE
-         ======================================================================== */
-      function getStorage(key) {
-        try { return window.localStorage.getItem(key); } catch (e) { return null; }
-      }
-      function setStorage(key, val) {
-        try { window.localStorage.setItem(key, val); } catch (e) {}
-      }
-
-      const themeToggle = $('themeToggle');
-      const iconMoon = $('iconMoon');
-      const iconSun = $('iconSun');
-
-      function applyTheme(theme) {
-        const isDark = theme === 'dark';
-        document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
-        iconMoon.style.display = isDark ? 'none' : 'block';
-        iconSun.style.display = isDark ? 'block' : 'none';
-        const metaTheme = document.querySelector('meta[name="theme-color"]');
-        if (metaTheme) metaTheme.setAttribute('content', isDark ? '#13161f' : '#e6ebf4');
-        setStorage('rcode-dtf-theme', isDark ? 'dark' : 'light');
-      }
-
-      themeToggle.addEventListener('click', function () {
-        const current = document.documentElement.dataset.theme;
-        const next = current === 'dark' ? 'light' : 'dark';
-        applyTheme(next);
-      });
-
-      const savedTheme = getStorage('rcode-dtf-theme');
-      if (savedTheme === 'dark' || savedTheme === 'light') {
-        applyTheme(savedTheme);
-      }
-
-      /* ========================================================================
-         2. SILENT BACKGROUND PWA & PRECISION R•CODE ICON GENERATOR
-         ======================================================================== */
-      function renderRCodeIconPNG(size) {
-        const c = document.createElement('canvas');
-        c.width = size;
-        c.height = size;
-        const ctx = c.getContext('2d');
-        const s = size / 100;
-        ctx.scale(s, s);
-
-        const ring = ctx.createLinearGradient(15, 5, 85, 95);
-        ring.addColorStop(0, '#0066ff');
-        ring.addColorStop(0.45, '#00d4b6');
-        ring.addColorStop(1, '#7cfc00');
-        ctx.fillStyle = ring;
-        ctx.beginPath();
-        ctx.arc(50, 50, 48.5, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath();
-        ctx.arc(50, 50, 45.2, 0, Math.PI * 2);
-        ctx.fill();
-
-        const disc = ctx.createRadialGradient(50, 38, 4, 50, 50, 46);
-        disc.addColorStop(0, '#ffffff');
-        disc.addColorStop(0.75, '#f8fafc');
-        disc.addColorStop(1, '#e2e8f0');
-        ctx.fillStyle = disc;
-        ctx.beginPath();
-        ctx.arc(50, 50, 43.5, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.font = '900 16px "Plus Jakarta Sans", system-ui, sans-serif';
-        ctx.textBaseline = 'alphabetic';
-        const wR = ctx.measureText('R').width;
-        const dotD = 6.8;
-        const gapDot = 2.2;
-        const wCode = ctx.measureText('CODE').width;
-        const totalW = wR + gapDot + dotD + gapDot + wCode;
-        let curX = 50 - totalW / 2;
-
-        ctx.fillStyle = '#0f172a';
-        ctx.fillText('R', curX, 50.5);
-        curX += wR + gapDot;
-
-        const dotCx = curX + dotD / 2;
-        const dotCy = 45.0;
-        const dotGrad = ctx.createRadialGradient(dotCx - 1, dotCy - 1.2, 0.4, dotCx, dotCy, 3.6);
-        dotGrad.addColorStop(0, '#5eead4');
-        dotGrad.addColorStop(0.5, '#00d4b6');
-        dotGrad.addColorStop(1, '#009688');
-        ctx.fillStyle = dotGrad;
-        ctx.beginPath();
-        ctx.arc(dotCx, dotCy, 3.4, 0, Math.PI * 2);
-        ctx.fill();
-        curX += dotD + gapDot;
-
-        ctx.fillStyle = '#0f172a';
-        ctx.fillText('CODE', curX, 50.5);
-
-        ctx.strokeStyle = '#0f172a';
-        ctx.lineWidth = 1;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(16.5, 62.5); ctx.lineTo(23.5, 62.5);
-        ctx.moveTo(76.5, 62.5); ctx.lineTo(83.5, 62.5);
-        ctx.stroke();
-
-        const word = 'IMAGINATION';
-        ctx.font = '800 4.6px "Plus Jakarta Sans", system-ui, sans-serif';
-        const spacing = 1.2;
-        let wordW = 0;
-        for (let i = 0; i < word.length; i++) {
-          wordW += ctx.measureText(word[i]).width + (i < word.length - 1 ? spacing : 0);
-        }
-        let lx = 50 - wordW / 2;
-        for (let i = 0; i < word.length; i++) {
-          ctx.fillStyle = i === 5 ? '#dc2626' : '#0f172a';
-          ctx.fillText(word[i], lx, 64.2);
-          lx += ctx.measureText(word[i]).width + spacing;
-        }
-
-        return c.toDataURL('image/png');
-      }
-
-      (function initSilentPWA() {
-        try {
-          const icon192 = renderRCodeIconPNG(192);
-          const icon512 = renderRCodeIconPNG(512);
-
-          const fav = document.createElement('link');
-          fav.rel = 'icon';
-          fav.type = 'image/png';
-          fav.href = icon192;
-          document.head.appendChild(fav);
-
-          const apple = document.createElement('link');
-          apple.rel = 'apple-touch-icon';
-          apple.href = icon192;
-          document.head.appendChild(apple);
-
-          const manifest = {
-            name: 'R•CODE DTF STUDIO',
-            short_name: 'R•CODE DTF',
-            description: 'Studio Sablon DTF Profesional oleh R•CODE',
-            start_url: './',
-            display: 'standalone',
-            background_color: '#e6ebf4',
-            theme_color: '#4f46e5',
-            icons: [
-              { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any' },
-              { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any' }
-            ]
-          };
-          const mLink = document.createElement('link');
-          mLink.rel = 'manifest';
-          mLink.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
-          document.head.appendChild(mLink);
-
-          if ('serviceWorker' in navigator && location.protocol === 'https:' && !location.hostname.includes('googleusercontent')) {
-            const sw = `self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(clients.claim()));`;
-            navigator.serviceWorker.register(URL.createObjectURL(new Blob([sw], { type: 'application/javascript' }))).catch(() => {});
-          }
-        } catch (e) {}
-      })();
-
-      function showToast(msg) {
-        const el = $('toast');
-        el.textContent = msg;
-        el.classList.add('show');
-        clearTimeout(el._t);
-        el._t = setTimeout(() => el.classList.remove('show'), 2500);
-      }
-
-      /* ========================================================================
-         3. DEDICATED 760x760 CYBER TIGER DTF SAMPLE GENERATOR
-         ======================================================================== */
-      function createCyberTigerSample() {
-        const size = 760;
-        const c = document.createElement('canvas');
-        c.width = size;
-        c.height = size;
-        const ctx = c.getContext('2d');
-
-        // Deep dark background (#0c101a) so Auto Hapus BG / Hapus Hitam works immediately
-        ctx.fillStyle = '#0c101a';
-        ctx.fillRect(0, 0, size, size);
-
-        // Outer neon tech ring
-        const ringGrad = ctx.createLinearGradient(100, 80, 660, 640);
-        ringGrad.addColorStop(0, '#00f0ff');
-        ringGrad.addColorStop(0.5, '#ff7b00');
-        ringGrad.addColorStop(1, '#ffd000');
-        ctx.strokeStyle = ringGrad;
-        ctx.lineWidth = 18;
-        ctx.beginPath();
-        ctx.arc(380, 355, 276, 0, Math.PI * 2);
-        ctx.stroke();
-
-        // Inner armored hexagon crest
-        const crestGrad = ctx.createRadialGradient(380, 325, 30, 380, 355, 246);
-        crestGrad.addColorStop(0, '#1e293b');
-        crestGrad.addColorStop(1, '#111827');
-        ctx.fillStyle = crestGrad;
-        ctx.beginPath();
-        for (let i = 0; i < 6; i++) {
-          const a = (Math.PI / 3) * i - Math.PI / 2;
-          const x = 380 + Math.cos(a) * 238;
-          const y = 355 + Math.sin(a) * 238;
-          if (i === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.closePath();
-        ctx.fill();
-
-        // Armored Mecha Ears
-        ctx.fillStyle = '#ff7b00';
-        ctx.beginPath();
-        ctx.moveTo(216, 240); ctx.lineTo(256, 160); ctx.lineTo(314, 206); ctx.closePath();
-        ctx.moveTo(544, 240); ctx.lineTo(504, 160); ctx.lineTo(446, 206); ctx.closePath();
-        ctx.fill();
-
-        ctx.fillStyle = '#00f0ff';
-        ctx.beginPath();
-        ctx.moveTo(234, 232); ctx.lineTo(260, 182); ctx.lineTo(296, 210); ctx.closePath();
-        ctx.moveTo(526, 232); ctx.lineTo(500, 182); ctx.lineTo(464, 210); ctx.closePath();
-        ctx.fill();
-
-        // Symmetrical Cyber Tiger Main Armor Head
-        const furGrad = ctx.createLinearGradient(230, 190, 530, 500);
-        furGrad.addColorStop(0, '#ffd000');
-        furGrad.addColorStop(0.45, '#ff7b00');
-        furGrad.addColorStop(1, '#ea580c');
-        ctx.fillStyle = furGrad;
-        ctx.beginPath();
-        ctx.moveTo(380, 188);
-        ctx.lineTo(516, 248);
-        ctx.lineTo(536, 368);
-        ctx.lineTo(454, 476);
-        ctx.lineTo(380, 504);
-        ctx.lineTo(306, 476);
-        ctx.lineTo(224, 368);
-        ctx.lineTo(244, 248);
-        ctx.closePath();
-        ctx.fill();
-
-        // White Cheek & Jaw Armor Plates
-        ctx.fillStyle = '#f8fafc';
-        ctx.beginPath();
-        ctx.moveTo(234, 356); ctx.lineTo(312, 384); ctx.lineTo(380, 496); ctx.lineTo(296, 464); ctx.closePath();
-        ctx.moveTo(526, 356); ctx.lineTo(448, 384); ctx.lineTo(380, 496); ctx.lineTo(464, 464); ctx.closePath();
-        ctx.fill();
-
-        // Forehead & Cheek Mecha Stripes
-        ctx.fillStyle = '#0f172a';
-        ctx.beginPath();
-        ctx.moveTo(380, 204); ctx.lineTo(410, 246); ctx.lineTo(380, 274); ctx.lineTo(350, 246); ctx.closePath();
-        ctx.moveTo(246, 278); ctx.lineTo(318, 300); ctx.lineTo(256, 318); ctx.closePath();
-        ctx.moveTo(514, 278); ctx.lineTo(442, 300); ctx.lineTo(504, 318); ctx.closePath();
-        ctx.fill();
-
-        // Glowing Cyan Cyber Eyes
-        ctx.fillStyle = '#00f0ff';
-        ctx.beginPath();
-        ctx.moveTo(296, 316); ctx.lineTo(350, 336); ctx.lineTo(334, 352); ctx.lineTo(288, 336); ctx.closePath();
-        ctx.moveTo(464, 316); ctx.lineTo(410, 336); ctx.lineTo(426, 352); ctx.lineTo(472, 336); ctx.closePath();
-        ctx.fill();
-
-        // Nose Bridge & Crimson Cyber Nose
-        ctx.fillStyle = '#dc2626';
-        ctx.beginPath();
-        ctx.moveTo(354, 398); ctx.lineTo(406, 398); ctx.lineTo(380, 428); ctx.closePath();
-        ctx.fill();
-
-        // Sharp White Fangs
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath();
-        ctx.moveTo(334, 444); ctx.lineTo(348, 482); ctx.lineTo(360, 444); ctx.closePath();
-        ctx.moveTo(426, 444); ctx.lineTo(412, 482); ctx.lineTo(400, 444); ctx.closePath();
-        ctx.fill();
-
-        // Neon Whisker Streaks
-        ctx.strokeStyle = '#00f0ff';
-        ctx.lineWidth = 4;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(192, 384); ctx.lineTo(266, 396);
-        ctx.moveTo(182, 412); ctx.lineTo(260, 416);
-        ctx.moveTo(568, 384); ctx.lineTo(494, 396);
-        ctx.moveTo(578, 412); ctx.lineTo(500, 416);
-        ctx.stroke();
-
-        // Bold DTF Typography & R•CODE Emblem Badge
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '900 42px "Plus Jakarta Sans", system-ui, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('CYBER TIGER', 380, 568);
-
-        ctx.fillStyle = '#00f0ff';
-        ctx.font = '700 18px "JetBrains Mono", monospace';
-        ctx.fillText('R•CODE EDITION • 300 DPI', 380, 602);
-
-        return c;
-      }
-
-      /* ========================================================================
-         4. STUDIO STATE & COMPLETE CLIENT-SIDE DTF IMAGE PROCESSING
-         ======================================================================== */
-      const RASTER_PRESETS = {
-        smooth:  { mode: 'smooth' },
-        solid:   { mode: 'solid' },
-        fine:    { mode: 'dot', lpi: 45, ang: 45, shape: 'round' },
-        classic: { mode: 'dot', lpi: 35, ang: 15, shape: 'round' },
-        bold:    { mode: 'dot', lpi: 25, ang: 45, shape: 'round' }
-      };
-
-      const state = {
-        sourceImg: null,
-        bgMode: 'black',
-        wandPoints: [],
-        rasterPreset: 'smooth',
-        shirtColor: '#111111',
-        viewMode: 'split',
-        splitPct: 50,
-        zoomPct: 100,
-        lastSvg: '',
-        timer: 0
-      };
-
-      function loadArtwork(imgOrCanvas, label) {
-        state.sourceImg = imgOrCanvas;
-        state.wandPoints = [];
-        $('drop-title').textContent = label;
-        processImage();
-      }
-
-      function handleFileUpload(file) {
-        if (!file || !file.type.startsWith('image/')) {
-          showToast('Format tidak didukung. Pilih PNG, JPG, atau WebP.');
-          return;
-        }
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const img = new Image();
-          img.onload = () => {
-            loadArtwork(img, `${file.name} (${img.naturalWidth} × ${img.naturalHeight} px)`);
-            showToast('Desain berhasil dimuat!');
-          };
-          img.onerror = () => showToast('Gagal membaca file gambar.');
-          img.src = ev.target.result;
-        };
-        reader.readAsDataURL(file);
-      }
-
-      function getPrintSpec() {
-        const src = state.sourceImg;
-        const origW = src ? (src.naturalWidth || src.width || 760) : 760;
-        const origH = src ? (src.naturalHeight || src.height || 760) : 760;
-        const aspect = origH / origW;
-
-        const cm = clamp(parseFloat($('inp-cm').value) || 21, 1, 100);
-        const dpi = clamp(parseInt($('inp-dpi').value, 10) || 300, 72, 1200);
-
-        let W = Math.round((cm / 2.54) * dpi);
-        let H = Math.round(W * aspect);
-        let note = '';
-
-        const MAX_PX = 36000000;
-        if (W * H > MAX_PX) {
-          const scale = Math.sqrt(MAX_PX / (W * H));
-          W = Math.round(W * scale);
-          H = Math.round(H * scale);
-          note = ' (Batas Aman 36MP)';
-        }
-
-        const outCmH = (cm * aspect).toFixed(1);
-        $('rip-info').textContent = `${W} × ${H} px · ${cm.toFixed(1)} × ${outCmH} cm @ ${dpi} DPI${note}`;
-        return { W, H, cm, dpi };
-      }
-
-      function applyEnhancement(imgData, w, h) {
-        if (!$('chk-enhance').checked) return;
-        const sharpen = parseInt($('rng-sharpen').value, 10) / 100;
-        const clarity = parseInt($('rng-clarity').value, 10);
-        const vibrance = parseInt($('rng-vibrance').value, 10);
-        const denoise = parseInt($('rng-denoise').value, 10) / 100;
-
-        if (sharpen === 0 && clarity === 0 && vibrance === 0 && denoise === 0) return;
-        const data = imgData.data;
-
-        if (denoise > 0.04) {
-          const copy = new Uint8ClampedArray(data);
-          const mix = denoise * 0.55;
-          for (let y = 1; y < h - 1; y++) {
-            for (let x = 1; x < w - 1; x++) {
-              const i = (y * w + x) * 4;
-              if (copy[i + 3] === 0) continue;
-              for (let c = 0; c < 3; c++) {
-                const avg = (copy[i - 4 + c] + copy[i + 4 + c] + copy[i - w * 4 + c] + copy[i + w * 4 + c] + copy[i + c]) * 0.2;
-                data[i + c] = copy[i + c] * (1 - mix) + avg * mix;
-              }
-            }
-          }
-        }
-
-        if (sharpen > 0.02) {
-          const copy = new Uint8ClampedArray(data);
-          const amt = sharpen * 1.45;
-          for (let y = 1; y < h - 1; y++) {
-            for (let x = 1; x < w - 1; x++) {
-              const i = (y * w + x) * 4;
-              if (copy[i + 3] === 0) continue;
-              for (let c = 0; c < 3; c++) {
-                const blur = (copy[i - 4 + c] + copy[i + 4 + c] + copy[i - w * 4 + c] + copy[i + w * 4 + c]) * 0.25;
-                data[i + c] = clamp(copy[i + c] + amt * (copy[i + c] - blur), 0, 255);
-              }
-            }
-          }
-        }
-
-        if (clarity !== 0 || vibrance !== 0) {
-          const cFactor = (259 * (clarity + 255)) / (255 * (259 - clarity));
-          const vFactor = vibrance / 100;
-          for (let i = 0; i < data.length; i += 4) {
-            if (data[i + 3] === 0) continue;
-            let r = data[i], g = data[i + 1], b = data[i + 2];
-            if (clarity !== 0) {
-              r = cFactor * (r - 128) + 128;
-              g = cFactor * (g - 128) + 128;
-              b = cFactor * (b - 128) + 128;
-            }
-            if (vibrance !== 0) {
-              const mx = Math.max(r, g, b);
-              const avg = (r + g + b) / 3;
-              const a = ((Math.abs(mx - avg) * 2 / 255) * -vFactor) + vFactor;
-              r += (mx - r) * a;
-              g += (mx - g) * a;
-              b += (mx - b) * a;
-            }
-            data[i] = clamp(r, 0, 255);
-            data[i + 1] = clamp(g, 0, 255);
-            data[i + 2] = clamp(b, 0, 255);
-          }
-        }
-      }
-
-      function buildAlphaMask(data, w, h) {
-        const count = w * h;
-        const alpha = new Float32Array(count);
-        const reach = parseInt($('rng-reach').value, 10) / 100;
-        const feather = Math.max(0.01, parseInt($('rng-feather').value, 10) / 100);
-        const mode = state.bgMode;
-
-        if (mode === 'none') {
-          for (let i = 0; i < count; i++) alpha[i] = data[i * 4 + 3] / 255;
-          return alpha;
-        }
-
-        if (mode === 'black' || mode === 'white') {
-          const target = mode === 'black' ? 0 : 255;
-          for (let i = 0, p = 0; i < count; i++, p += 4) {
-            let a = data[p + 3] / 255;
-            const dist = Math.max(
-              Math.abs(data[p] - target),
-              Math.abs(data[p + 1] - target),
-              Math.abs(data[p + 2] - target)
-            ) / 255;
-            a *= clamp((dist - reach) / feather, 0, 1);
-            alpha[i] = a;
-          }
-          return alpha;
-        }
-
-        for (let i = 0; i < count; i++) alpha[i] = data[i * 4 + 3] / 255;
-        const visited = new Uint8Array(count);
-        const tolSq = Math.pow(reach * 255 * 1.55 + 14, 2);
-        const queue = [];
-
-        const pushSeed = (sx, sy) => {
-          sx = clamp(Math.floor(sx), 0, w - 1);
-          sy = clamp(Math.floor(sy), 0, h - 1);
-          const idx = sy * w + sx;
-          if (visited[idx]) return;
-          visited[idx] = 1;
-          queue.push(idx, data[idx * 4], data[idx * 4 + 1], data[idx * 4 + 2]);
-        };
-
-        if (mode === 'flood') {
-          pushSeed(0, 0);
-          pushSeed(w - 1, 0);
-          pushSeed(0, h - 1);
-          pushSeed(w - 1, h - 1);
-        }
-
-        for (const pt of state.wandPoints) {
-          pushSeed(pt.nx * w, pt.ny * h);
-        }
-
-        let head = 0;
-        while (head < queue.length) {
-          const idx = queue[head++];
-          const sr = queue[head++];
-          const sg = queue[head++];
-          const sb = queue[head++];
-
-          alpha[idx] = 0;
-          const x = idx % w;
-          const y = (idx - x) / w;
-
-          const nb = [
-            x > 0 ? idx - 1 : -1,
-            x < w - 1 ? idx + 1 : -1,
-            y > 0 ? idx - w : -1,
-            y < h - 1 ? idx + w : -1
-          ];
-
-          for (let k = 0; k < 4; k++) {
-            const nIdx = nb[k];
-            if (nIdx < 0 || visited[nIdx]) continue;
-            const p = nIdx * 4;
-            const dr = data[p] - sr;
-            const dg = data[p + 1] - sg;
-            const db = data[p + 2] - sb;
-            if (dr * dr + dg * dg + db * db <= tolSq) {
-              visited[nIdx] = 1;
-              queue.push(nIdx, sr, sg, sb);
-            }
-          }
-        }
-        return alpha;
-      }
-
-      function renderRasterOrHalftone(targetCtx, imgData, alpha, w, h, effectiveDpi) {
-        const preset = RASTER_PRESETS[state.rasterPreset] || RASTER_PRESETS.smooth;
-        targetCtx.clearRect(0, 0, w, h);
-
-        if (preset.mode !== 'dot') {
-          const px = imgData.data;
-          for (let i = 0, p = 3; i < alpha.length; i++, p += 4) {
-            const a = preset.mode === 'solid' ? (alpha[i] > 0.5 ? 1 : 0) : alpha[i];
-            px[p] = Math.round(a * 255);
-          }
-          targetCtx.putImageData(imgData, 0, 0);
-          return;
-        }
-
-        const lpi = clamp(parseInt($('inp-lpi').value, 10) || 45, 10, 120);
-        const ang = (clamp(parseFloat($('inp-angle').value) || 0, 0, 90) * Math.PI) / 180;
-        const shape = $('sel-shape').value;
-        const cell = Math.max(3, effectiveDpi / lpi);
-        const cs = Math.cos(ang);
-        const sn = Math.sin(ang);
-        const diag = Math.hypot(w, h);
-        const n = Math.ceil(diag / cell / 2) + 1;
-        const px = imgData.data;
-
-        for (let v = -n; v <= n; v++) {
-          for (let u = -n; u <= n; u++) {
-            const cx = w / 2 + (u * cs - v * sn) * cell;
-            const cy = h / 2 + (u * sn + v * cs) * cell;
-            if (cx < -cell || cy < -cell || cx > w + cell || cy > h + cell) continue;
-
-            const sx = clamp(Math.round(cx), 0, w - 1);
-            const sy = clamp(Math.round(cy), 0, h - 1);
-            const idx = sy * w + sx;
-            const a = alpha[idx];
-            if (a < 0.03) continue;
-
-            const r = px[idx * 4], g = px[idx * 4 + 1], b = px[idx * 4 + 2];
-            const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
-            const tone = state.bgMode === 'black' ? lum * 0.9 + 0.1 : state.bgMode === 'white' ? (1 - lum) * 0.9 + 0.1 : 1;
-            const cov = clamp(a * tone, 0, 1);
-            if (cov < 0.03) continue;
-
-            targetCtx.fillStyle = `rgb(${r},${g},${b})`;
-            targetCtx.beginPath();
-            if (shape === 'round') {
-              targetCtx.arc(cx, cy, cell * 0.54 * Math.sqrt(cov), 0, Math.PI * 2);
-            } else {
-              const s = cell * Math.sqrt(cov);
-              const hSide = s / 2;
-              const rot = ang + (shape === 'diamond' ? Math.PI / 4 : 0);
-              const c = Math.cos(rot);
-              const z = Math.sin(rot);
-              targetCtx.moveTo(cx + (-hSide * c + hSide * z), cy + (-hSide * z - hSide * c));
-              targetCtx.lineTo(cx + (hSide * c + hSide * z), cy + (hSide * z - hSide * c));
-              targetCtx.lineTo(cx + (hSide * c - hSide * z), cy + (hSide * z + hSide * c));
-              targetCtx.lineTo(cx + (-hSide * c - hSide * z), cy + (-hSide * z + hSide * c));
-            }
-            targetCtx.fill();
-          }
-        }
-      }
-
-      function traceVectorSVG(sourceCanvas, numColors, detailLevel) {
-        const maxDim = detailLevel === 3 ? 196 : detailLevel === 2 ? 144 : 96;
-        const scale = Math.min(1, maxDim / Math.max(sourceCanvas.width, sourceCanvas.height));
-        const tw = Math.max(16, Math.round(sourceCanvas.width * scale));
-        const th = Math.max(16, Math.round(sourceCanvas.height * scale));
-
-        const tc = document.createElement('canvas');
-        tc.width = tw;
-        tc.height = th;
-        const tctx = tc.getContext('2d');
-        tctx.drawImage(sourceCanvas, 0, 0, tw, th);
-        const img = tctx.getImageData(0, 0, tw, th).data;
-
-        const samples = [];
-        for (let i = 0; i < img.length; i += 4) {
-          if (img[i + 3] > 90) samples.push([img[i], img[i + 1], img[i + 2]]);
-        }
-        if (!samples.length) {
-          return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${sourceCanvas.width} ${sourceCanvas.height}"></svg>`;
-        }
-
-        const palette = [];
-        for (let k = 0; k < numColors; k++) {
-          palette.push(samples[Math.floor((k / numColors) * samples.length)].slice());
-        }
-
-        for (let iter = 0; iter < 5; iter++) {
-          const sums = Array.from({ length: numColors }, () => [0, 0, 0, 0]);
-          for (let s = 0; s < samples.length; s += 2) {
-            const px = samples[s];
-            let best = 0, bestD = Infinity;
-            for (let k = 0; k < numColors; k++) {
-              const d = (px[0] - palette[k][0]) ** 2 + (px[1] - palette[k][1]) ** 2 + (px[2] - palette[k][2]) ** 2;
-              if (d < bestD) { bestD = d; best = k; }
-            }
-            sums[best][0] += px[0];
-            sums[best][1] += px[1];
-            sums[best][2] += px[2];
-            sums[best][3]++;
-          }
-          for (let k = 0; k < numColors; k++) {
-            if (sums[k][3] > 0) {
-              palette[k][0] = Math.round(sums[k][0] / sums[k][3]);
-              palette[k][1] = Math.round(sums[k][1] / sums[k][3]);
-              palette[k][2] = Math.round(sums[k][2] / sums[k][3]);
-            }
-          }
-        }
-
-        const paths = Array.from({ length: numColors }, () => []);
-        const sx = sourceCanvas.width / tw;
-        const sy = sourceCanvas.height / th;
-
-        for (let y = 0; y < th; y++) {
-          let activeCluster = -1;
-          let startX = 0;
-          for (let x = 0; x <= tw; x++) {
-            let cluster = -1;
-            if (x < tw) {
-              const idx = (y * tw + x) * 4;
-              if (img[idx + 3] > 90) {
-                let bestD = Infinity;
-                for (let k = 0; k < numColors; k++) {
-                  const d = (img[idx] - palette[k][0]) ** 2 + (img[idx + 1] - palette[k][1]) ** 2 + (img[idx + 2] - palette[k][2]) ** 2;
-                  if (d < bestD) { bestD = d; cluster = k; }
-                }
-              }
-            }
-            if (cluster !== activeCluster) {
-              if (activeCluster >= 0) {
-                const rx = (startX * sx).toFixed(1);
-                const ry = (y * sy).toFixed(1);
-                const rw = ((x - startX) * sx).toFixed(1);
-                const rh = (sy + 0.15).toFixed(1);
-                paths[activeCluster].push(`M${rx} ${ry}h${rw}v${rh}h-${rw}z`);
-              }
-              activeCluster = cluster;
-              startX = x;
-            }
-          }
-        }
-
-        let body = '';
-        for (let k = 0; k < numColors; k++) {
-          if (!paths[k].length) continue;
-          const hex = '#' + palette[k].map((v) => v.toString(16).padStart(2, '0')).join('');
-          body += `<path fill="${hex}" d="${paths[k].join('')}"/>`;
-        }
-        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${sourceCanvas.width} ${sourceCanvas.height}" width="${sourceCanvas.width}" height="${sourceCanvas.height}">${body}</svg>`;
-      }
-
-      /* ========================================================================
-         5. RENDER STAGE PIPELINE & EXPORT (PNG WITH pHYs DPI + SVG)
-         ======================================================================== */
-      function queueRender() {
-        clearTimeout(state.timer);
-        $('busy-pill').style.display = 'flex';
-        state.timer = setTimeout(() => requestAnimationFrame(processImage), 40);
-      }
-
-      function processImage() {
-        try {
-          if (!state.sourceImg) {
-            $('busy-pill').style.display = 'none';
-            return;
-          }
-
-          const { W, H, dpi } = getPrintSpec();
-          const previewScale = Math.min(1, 1200 / Math.max(W, H));
-          const pw = Math.max(32, Math.round(W * previewScale));
-          const ph = Math.max(32, Math.round(H * previewScale));
-
-          const outCanvas = $('canvas-out');
-          const beforeCanvas = $('canvas-before');
-          outCanvas.width = beforeCanvas.width = pw;
-          outCanvas.height = beforeCanvas.height = ph;
-
-          const bCtx = beforeCanvas.getContext('2d');
-          bCtx.clearRect(0, 0, pw, ph);
-          bCtx.drawImage(state.sourceImg, 0, 0, pw, ph);
-
-          const workCanvas = document.createElement('canvas');
-          workCanvas.width = pw;
-          workCanvas.height = ph;
-          const wCtx = workCanvas.getContext('2d', { willReadFrequently: true });
-          wCtx.drawImage(state.sourceImg, 0, 0, pw, ph);
-
-          const imgData = wCtx.getImageData(0, 0, pw, ph);
-          applyEnhancement(imgData, pw, ph);
-          const alpha = buildAlphaMask(imgData.data, pw, ph);
-          renderRasterOrHalftone(outCanvas.getContext('2d'), imgData, alpha, pw, ph, dpi * previewScale);
-
-          const vecColors = parseInt($('rng-vec-colors').value, 10) || 8;
-          const vecDetail = parseInt($('rng-vec-detail').value, 10) || 2;
-          state.lastSvg = traceVectorSVG(outCanvas, vecColors, vecDetail);
-
-          $('art-frame').style.background = state.shirtColor === 'transparent' ? 'transparent' : state.shirtColor;
-          updateViewMode();
-          applyZoom();
-        } catch (err) {
-          console.error(err);
-        } finally {
-          $('busy-pill').style.display = 'none';
-        }
-      }
-
-      function injectPngDpiChunk(arrayBuffer, dpi) {
-        try {
-          const ppm = Math.round(dpi / 0.0254);
-          const chunk = new Uint8Array(21);
-          const dv = new DataView(chunk.buffer);
-          dv.setUint32(0, 9);
-          chunk.set([112, 72, 89, 115], 4);
-          dv.setUint32(8, ppm);
-          dv.setUint32(12, ppm);
-          chunk[16] = 1;
-
-          let crc = 0xffffffff;
-          for (let i = 4; i < 17; i++) {
-            crc ^= chunk[i];
-            for (let b = 0; b < 8; b++) {
-              crc = (crc & 1) ? (0xedb88320 ^ (crc >>> 1)) : (crc >>> 1);
-            }
-          }
-          dv.setUint32(17, (crc ^ 0xffffffff) >>> 0);
-
-          const src = new Uint8Array(arrayBuffer);
-          const merged = new Uint8Array(src.length + 21);
-          merged.set(src.subarray(0, 33), 0);
-          merged.set(chunk, 33);
-          merged.set(src.subarray(33), 54);
-          return merged.buffer;
-        } catch (e) {
-          return arrayBuffer;
-        }
-      }
-
-      function exportPNG() {
-        if (!state.sourceImg) return;
-        $('busy-pill').style.display = 'flex';
-        setTimeout(() => {
-          try {
-            const { W, H, cm, dpi } = getPrintSpec();
-            const full = document.createElement('canvas');
-            full.width = W;
-            full.height = H;
-            const ctx = full.getContext('2d', { willReadFrequently: true });
-            ctx.drawImage(state.sourceImg, 0, 0, W, H);
-
-            const imgData = ctx.getImageData(0, 0, W, H);
-            applyEnhancement(imgData, W, H);
-            const alpha = buildAlphaMask(imgData.data, W, H);
-            renderRasterOrHalftone(ctx, imgData, alpha, W, H, dpi);
-
-            full.toBlob((blob) => {
-              if (!blob) {
-                $('busy-pill').style.display = 'none';
-                return;
-              }
-              const reader = new FileReader();
-              reader.onload = () => {
-                const withDpi = injectPngDpiChunk(reader.result, dpi);
-                const outBlob = new Blob([withDpi], { type: 'image/png' });
-                const url = URL.createObjectURL(outBlob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = `RCODE-DTF-${cm}cm-${dpi}dpi.png`;
-                document.body.appendChild(a);
-                a.click();
-                a.remove();
-                setTimeout(() => URL.revokeObjectURL(url), 4000);
-                $('busy-pill').style.display = 'none';
-                showToast(`PNG ${W}×${H} px (${dpi} DPI) berhasil diunduh!`);
-              };
-              reader.readAsArrayBuffer(blob);
-            }, 'image/png');
-          } catch (err) {
-            $('busy-pill').style.display = 'none';
-            showToast('Gagal mengekspor PNG.');
-          }
-        }, 40);
-      }
-
-      function exportSVG() {
-        if (!state.lastSvg) return;
-        const blob = new Blob([state.lastSvg], { type: 'image/svg+xml;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'RCODE-DTF-Vector.svg';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 4000);
-        showToast('File Vector (.SVG) berhasil diunduh!');
-      }
-
-      /* ========================================================================
-         6. ZOOM, SPLIT SLIDER & UI EVENT LISTENERS
-         ======================================================================== */
-      function applyZoom() {
-        const z = state.zoomPct / 100;
-        const wellW = Math.max(220, $('viewport').clientWidth - 36);
-        const baseW = Math.min(wellW, $('canvas-out').width || 520);
-        const w = Math.max(48, Math.round(baseW * z));
-        $('canvas-out').style.width = w + 'px';
-        $('canvas-before').style.width = w + 'px';
-        const svg = $('svg-box').querySelector('svg');
-        if (svg) {
-          svg.style.width = w + 'px';
-          svg.style.height = 'auto';
-        }
-        $('val-zoom').textContent = state.zoomPct + '%';
-        $('rng-zoom').value = state.zoomPct;
-      }
-
-      function updateViewMode() {
-        const m = state.viewMode;
-        const isVec = m === 'vector';
-
-        $('canvas-out').style.display = isVec ? 'none' : 'block';
-        $('svg-box').style.display = isVec ? 'block' : 'none';
-        if (isVec) $('svg-box').innerHTML = state.lastSvg;
-
-        $('before-layer').style.display = (m === 'split' || m === 'before') ? 'block' : 'none';
-        $('split-line').style.display = m === 'split' ? 'block' : 'none';
-        $('tag-before').style.display = (m === 'split' || m === 'before') ? 'block' : 'none';
-        $('tag-after').style.display = (m === 'split' || m === 'after' || isVec) ? 'block' : 'none';
-        $('tag-after').textContent = isVec ? 'VECTOR SVG' : 'SESUDAH';
-
-        if (m === 'split') {
-          $('before-layer').style.clipPath = `inset(0 ${100 - state.splitPct}% 0 0)`;
-          $('split-line').style.left = state.splitPct + '%';
-        } else if (m === 'before') {
-          $('before-layer').style.clipPath = 'inset(0 0% 0 0)';
-        }
-      }
-
-      let dragging = false;
-      const moveSplit = (clientX) => {
-        const rect = $('art-frame').getBoundingClientRect();
-        if (!rect.width) return;
-        state.splitPct = clamp(((clientX - rect.left) / rect.width) * 100, 0, 100);
-        updateViewMode();
-      };
-      $('split-line').addEventListener('mousedown', (e) => { e.preventDefault(); dragging = true; });
-      window.addEventListener('mousemove', (e) => { if (dragging) moveSplit(e.clientX); });
-      window.addEventListener('mouseup', () => { dragging = false; });
-
-      $('split-line').addEventListener('touchstart', (e) => { e.preventDefault(); dragging = true; }, { passive: false });
-      window.addEventListener('touchmove', (e) => {
-        if (dragging && e.touches[0]) moveSplit(e.touches[0].clientX);
-      }, { passive: true });
-      window.addEventListener('touchend', () => { dragging = false; });
-
-      $('art-frame').addEventListener('click', (e) => {
-        if (state.bgMode !== 'wand' || dragging) return;
-        const rect = $('art-frame').getBoundingClientRect();
-        const nx = clamp((e.clientX - rect.left) / rect.width, 0, 1);
-        const ny = clamp((e.clientY - rect.top) / rect.height, 0, 1);
-        state.wandPoints.push({ nx, ny });
-        queueRender();
-        showToast('Titik warna dihapus!');
-      });
-
-      document.querySelectorAll('.tab-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.tab-btn').forEach((t) => {
-            t.classList.remove('active');
-            t.setAttribute('aria-selected', 'false');
-          });
-          document.querySelectorAll('.pane').forEach((p) => p.classList.remove('active'));
-          btn.classList.add('active');
-          btn.setAttribute('aria-selected', 'true');
-          $(btn.dataset.pane).classList.add('active');
-        });
-      });
-
-      $('dropzone').addEventListener('click', () => $('file-input').click());
-      $('dropzone').addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('file-input').click(); }
-      });
-      $('file-input').addEventListener('change', (e) => {
-        if (e.target.files && e.target.files[0]) handleFileUpload(e.target.files[0]);
-      });
-      ['dragenter', 'dragover'].forEach((evt) => {
-        $('dropzone').addEventListener(evt, (e) => { e.preventDefault(); $('dropzone').classList.add('over'); });
-      });
-      ['dragleave', 'drop'].forEach((evt) => {
-        $('dropzone').addEventListener(evt, (e) => { e.preventDefault(); $('dropzone').classList.remove('over'); });
-      });
-      $('dropzone').addEventListener('drop', (e) => {
-        if (e.dataTransfer && e.dataTransfer.files[0]) handleFileUpload(e.dataTransfer.files[0]);
-      });
-      window.addEventListener('paste', (e) => {
-        if (!e.clipboardData) return;
-        for (const item of e.clipboardData.items) {
-          if (item.type.startsWith('image/')) {
-            handleFileUpload(item.getAsFile());
-            break;
-          }
-        }
-      });
-
-      $('btn-reset-sample').addEventListener('click', () => {
-        loadArtwork(createCyberTigerSample(), 'Sampel Cyber Tiger R•CODE (760 × 760 px)');
-        showToast('Sampel Cyber Tiger R•CODE dimuat.');
-      });
-
-      document.querySelectorAll('.res-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.res-btn').forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          const dpi = parseInt($('inp-dpi').value, 10) || 300;
-          const origW = state.sourceImg ? (state.sourceImg.naturalWidth || state.sourceImg.width || 760) : 760;
-          const targetPx = { orig: origW, '2k': 2048, '4k': 4096, '5k': 5120 }[btn.dataset.res] || 2480;
-          $('inp-cm').value = clamp((targetPx / dpi) * 2.54, 1, 100).toFixed(1);
-          queueRender();
-        });
-      });
-
-      document.querySelectorAll('.cm-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.cm-btn').forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          $('inp-cm').value = btn.dataset.cm;
-          queueRender();
-        });
-      });
-
-      document.querySelectorAll('.dpi-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.dpi-btn').forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          $('inp-dpi').value = btn.dataset.dpi;
-          queueRender();
-        });
-      });
-
-      $('inp-cm').addEventListener('input', queueRender);
-      $('inp-dpi').addEventListener('input', queueRender);
-
-      const bindRange = (rngId, valId, fmt) => {
-        $(rngId).addEventListener('input', () => {
-          $(valId).textContent = fmt($(rngId).value);
-          queueRender();
-        });
-      };
-      bindRange('rng-sharpen', 'val-sharpen', (v) => v + '%');
-      bindRange('rng-clarity', 'val-clarity', (v) => (v > 0 ? '+' + v : v));
-      bindRange('rng-vibrance', 'val-vibrance', (v) => (v > 0 ? '+' + v : v));
-      bindRange('rng-denoise', 'val-denoise', (v) => v + '%');
-      bindRange('rng-reach', 'val-reach', (v) => v + '%');
-      bindRange('rng-feather', 'val-feather', (v) => v + '%');
-      bindRange('rng-vec-colors', 'val-vec-colors', (v) => v + ' Warna');
-      bindRange('rng-vec-detail', 'val-vec-detail', (v) => ({ '1': 'Standar', '2': 'Tinggi', '3': 'Ultra' }[v]));
-
-      $('chk-enhance').addEventListener('change', queueRender);
-
-      document.querySelectorAll('.ai-preset').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.ai-preset').forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          const p = btn.dataset.preset;
-          const cfg = {
-            dtf:   { s: 50, c: 22, v: 25, d: 15 },
-            anime: { s: 75, c: 34, v: 36, d: 22 },
-            photo: { s: 58, c: 26, v: 14, d: 12 },
-            reset: { s: 0,  c: 0,  v: 0,  d: 0 }
-          }[p];
-          $('chk-enhance').checked = p !== 'reset';
-          $('rng-sharpen').value = cfg.s; $('val-sharpen').textContent = cfg.s + '%';
-          $('rng-clarity').value = cfg.c; $('val-clarity').textContent = (cfg.c > 0 ? '+' + cfg.c : cfg.c);
-          $('rng-vibrance').value = cfg.v; $('val-vibrance').textContent = (cfg.v > 0 ? '+' + cfg.v : cfg.v);
-          $('rng-denoise').value = cfg.d; $('val-denoise').textContent = cfg.d + '%';
-          queueRender();
-        });
-      });
-
-      const setBgMode = (mode) => {
-        state.bgMode = mode;
-        document.querySelectorAll('.bg-btn').forEach((b) => {
-          const on = b.dataset.bg === mode;
-          b.classList.toggle('active', on);
-          b.setAttribute('aria-pressed', String(on));
-        });
-        const isWand = mode === 'wand';
-        $('wand-bar').style.display = isWand ? 'grid' : 'none';
-        $('wand-pill').style.display = isWand ? 'flex' : 'none';
-        $('art-frame').style.cursor = isWand ? 'crosshair' : 'default';
-
-        if (mode === 'black') {
-          state.shirtColor = '#111111';
-          $('inp-shirt-color').value = '#111111';
-        } else if (mode === 'white') {
-          state.shirtColor = '#ffffff';
-          $('inp-shirt-color').value = '#ffffff';
-        }
-        queueRender();
-      };
-
-      document.querySelectorAll('.bg-btn').forEach((btn) => {
-        btn.addEventListener('click', () => setBgMode(btn.dataset.bg));
-      });
-      $('btn-wand-done').addEventListener('click', (e) => {
-        e.stopPropagation();
-        $('wand-pill').style.display = 'none';
-        $('art-frame').style.cursor = 'default';
-      });
-      $('btn-wand-reset').addEventListener('click', () => {
-        state.wandPoints = [];
-        queueRender();
-        showToast('Titik Magic Wand direset.');
-      });
-
-      document.querySelectorAll('.raster-btn').forEach((card) => {
-        card.addEventListener('click', () => {
-          state.rasterPreset = card.dataset.raster;
-          document.querySelectorAll('.raster-btn').forEach((c) => c.setAttribute('aria-pressed', String(c === card)));
-          const p = RASTER_PRESETS[state.rasterPreset];
-          if (p.mode === 'dot') {
-            $('inp-lpi').value = p.lpi;
-            $('inp-angle').value = p.ang;
-            $('sel-shape').value = p.shape;
-          }
-          queueRender();
-        });
-      });
-
-      ['inp-lpi', 'inp-angle', 'sel-shape'].forEach((id) => {
-        $(id).addEventListener('input', () => {
-          state.rasterPreset = 'fine';
-          document.querySelectorAll('.raster-btn').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.raster === 'fine')));
-          queueRender();
-        });
-      });
-
-      document.querySelectorAll('.view-btn').forEach((pill) => {
-        pill.addEventListener('click', () => {
-          document.querySelectorAll('.view-btn').forEach((p) => p.classList.remove('active'));
-          pill.classList.add('active');
-          state.viewMode = pill.dataset.view;
-          updateViewMode();
-          applyZoom();
-        });
-      });
-
-      document.querySelectorAll('.swatch').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.swatch').forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          state.shirtColor = btn.dataset.shirt;
-          $('art-frame').style.background = state.shirtColor === 'transparent' ? 'transparent' : state.shirtColor;
-        });
-      });
-
-      $('inp-shirt-color').addEventListener('input', (e) => {
-        document.querySelectorAll('.swatch').forEach((b) => b.classList.remove('active'));
-        state.shirtColor = e.target.value;
-        $('art-frame').style.background = state.shirtColor;
-      });
-
-      $('rng-zoom').addEventListener('input', (e) => {
-        state.zoomPct = parseInt(e.target.value, 10) || 100;
-        applyZoom();
-      });
-      $('btn-zoom-fit').addEventListener('click', () => {
-        state.zoomPct = 100;
-        applyZoom();
-      });
-
-      $('btn-dl-png').addEventListener('click', exportPNG);
-      $('btn-dl-svg').addEventListener('click', exportSVG);
-      $('btn-gen-svg').addEventListener('click', () => {
-        document.querySelectorAll('.view-btn').forEach((p) => p.classList.toggle('active', p.dataset.view === 'vector'));
-        state.viewMode = 'vector';
-        updateViewMode();
-        applyZoom();
-        showToast('Pratinjau Vector SVG diperbarui!');
-      });
-
-      window.addEventListener('resize', applyZoom);
-
-      // Immediately generate and render the default 760x760 Cyber Tiger R•CODE sample on load
-      loadArtwork(createCyberTigerSample(), 'Sampel Cyber Tiger R•CODE (760 × 760 px)');
+        <div class="swatches" title="Simulasi Warna Kaos (Tidak ikut terunduh)">
+          <button class="swatch chk" type="button" data-shirt="transparent" aria-pressed="false" title="Transparan"></button>
+          <button class="swatch" type="button" data-shirt="#111111" style="background:#111111" aria-pressed="true" title="Kaos Hitam"></button>
+          <button class="swatch" type="button" data-shirt="#ffffff" style="background:#ffffff" aria-pressed="false" title="Kaos Putih"></button>
+          <button class="swatch" type="button" data-shirt="#15803d" style="background:#15803d" aria-pressed="false" title="Kaos Hijau"></button>
+          <input id="shirtPicker" type="color" value="#111111" aria-label="Pilih warna kaos kustom">
+        </div>
+
+        <div class="zoom-box">
+          <span>Zoom</span>
+          <input id="zoom" type="range" min="15" max="250" value="100">
+          <span id="zoomV">100%</span>
+        </div>
+      </div>
+
+      <div class="viewport" id="viewport">
+        <div id="busyBadge">Memproses DTF...</div>
+        <div id="wandBanner">Klik area warna pada gambar untuk menghapus background</div>
+        <div class="canvas-frame" id="frame">
+          <canvas id="outCanvas"></canvas>
+          <div id="svgHolder" style="display:none"></div>
+          <div id="origLayer">
+            <canvas id="origCanvas"></canvas>
+          </div>
+          <div id="splitLine" style="left:50%">
+            <div id="splitHandle">&#8596;</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="export-bar">
+        <div class="spec-info">
+          <span class="dot-live"></span>
+          <span id="specText">2480 &times; 2480 px &bull; 21.0 &times; 21.0 cm @ 300 DPI</span>
+        </div>
+        <div class="export-actions">
+          <button class="chip" id="btnDlSvgBar" type="button">&#8595; Vector .SVG</button>
+          <button class="btn-cta" id="btnDlPng" type="button">&#8595; Unduh PNG (RIP Ready)</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+  // Register static Service Worker for PWA
+  if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
     });
-  </script>
+  }
+
+  // Theme Toggle (Porcelain Clay <-> Obsidian Clay)
+  const root = document.documentElement;
+  function applyTheme(t) {
+    const mode = t === 'dark' ? 'dark' : 'light';
+    root.setAttribute('data-theme', mode);
+    $('iconMoon').style.display = mode === 'light' ? 'block' : 'none';
+    $('iconSun').style.display = mode === 'dark' ? 'block' : 'none';
+    try { localStorage.setItem('rcode-dtf-theme', mode); } catch (e) {}
+  }
+  try {
+    const saved = localStorage.getItem('rcode-dtf-theme');
+    if (saved) applyTheme(saved);
+  } catch (e) {}
+  $('themeToggle').onclick = () => {
+    const cur = root.getAttribute('data-theme');
+    applyTheme(cur === 'dark' ? 'light' : 'dark');
+  };
+
+  // Tabs
+  document.querySelectorAll('.tab').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', 'false'));
+      document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
+      btn.setAttribute('aria-selected', 'true');
+      $(btn.dataset.tab).classList.add('active');
+    };
+  });
+
+  // State
+  const PRESETS = {
+    smooth: { m: 'smooth' },
+    solid: { m: 'solid' },
+    fine: { m: 'dot', lpi: 45, ang: 45, shape: 'round' },
+    classic: { m: 'dot', lpi: 35, ang: 15, shape: 'round' },
+    bold: { m: 'dot', lpi: 25, ang: 45, shape: 'round' }
+  };
+
+  const state = {
+    img: null,
+    preset: 'fine',
+    ko: 'black',
+    view: 'split',
+    split: 0.5,
+    shirt: '#111111',
+    wandPoint: null,
+    vecMode: false,
+    svgCache: '',
+    timer: 0
+  };
+
+  // Generate 1 Default Sample: Cyber Tiger R•CODE (760x760 px)
+  function loadDefaultSample() {
+    const c = document.createElement('canvas');
+    c.width = 760;
+    c.height = 760;
+    const g = c.getContext('2d');
+
+    // Deep dark background for dramatic DTF black-knockout & halftone demo
+    g.fillStyle = '#090b10';
+    g.fillRect(0, 0, 760, 760);
+
+    // Neon aura ring
+    const aura = g.createRadialGradient(380, 360, 60, 380, 360, 310);
+    aura.addColorStop(0, 'rgba(6, 182, 212, 0.55)');
+    aura.addColorStop(0.55, 'rgba(79, 70, 229, 0.35)');
+    aura.addColorStop(1, 'rgba(9, 11, 16, 0)');
+    g.fillStyle = aura;
+    g.beginPath();
+    g.arc(380, 360, 310, 0, Math.PI * 2);
+    g.fill();
+
+    // Cyber hexagon shield
+    g.save();
+    g.translate(380, 355);
+    g.beginPath();
+    for (let i = 0; i < 6; i++) {
+      const a = (Math.PI / 3) * i - Math.PI / 6;
+      const px = Math.cos(a) * 235;
+      const py = Math.sin(a) * 235;
+      i === 0 ? g.moveTo(px, py) : g.lineTo(px, py);
+    }
+    g.closePath();
+    const shieldGrad = g.createLinearGradient(-200, -200, 200, 220);
+    shieldGrad.addColorStop(0, '#1e293b');
+    shieldGrad.addColorStop(1, '#0f172a');
+    g.fillStyle = shieldGrad;
+    g.fill();
+    g.lineWidth = 8;
+    const strokeGrad = g.createLinearGradient(-220, -220, 220, 220);
+    strokeGrad.addColorStop(0, '#22d3ee');
+    strokeGrad.addColorStop(0.5, '#a855f7');
+    strokeGrad.addColorStop(1, '#f97316');
+    g.strokeStyle = strokeGrad;
+    g.stroke();
+
+    // Tiger head geometric art
+    // Ears
+    g.fillStyle = '#f97316';
+    g.beginPath(); g.moveTo(-135, -75); g.lineTo(-165, -175); g.lineTo(-65, -135); g.closePath(); g.fill();
+    g.beginPath(); g.moveTo(135, -75); g.lineTo(165, -175); g.lineTo(65, -135); g.closePath(); g.fill();
+
+    // Main face
+    const faceGrad = g.createLinearGradient(0, -145, 0, 165);
+    faceGrad.addColorStop(0, '#fb923c');
+    faceGrad.addColorStop(0.55, '#ea580c');
+    faceGrad.addColorStop(1, '#f8fafc');
+    g.fillStyle = faceGrad;
+    g.beginPath();
+    g.moveTo(0, -145);
+    g.lineTo(145, -80);
+    g.lineTo(165, 35);
+    g.lineTo(95, 145);
+    g.lineTo(0, 175);
+    g.lineTo(-95, 145);
+    g.lineTo(-165, 35);
+    g.lineTo(-145, -80);
+    g.closePath();
+    g.fill();
+
+    // White cheek & muzzle fur
+    g.fillStyle = '#f8fafc';
+    g.beginPath();
+    g.moveTo(-155, 25); g.lineTo(-75, 55); g.lineTo(-55, 145); g.lineTo(-95, 140); g.closePath(); g.fill();
+    g.beginPath();
+    g.moveTo(155, 25); g.lineTo(75, 55); g.lineTo(55, 145); g.lineTo(95, 140); g.closePath(); g.fill();
+
+    // Bold black tiger stripes
+    g.fillStyle = '#090b10';
+    const stripes = [
+      [[-28,-128],[28,-128],[0,-92]],
+      [[-42,-82],[42,-82],[0,-52]],
+      [[-138,-45],[-75,-35],[-125,-12]],
+      [[138,-45],[75,-35],[125,-12]],
+      [[-145,8],[-82,18],[-128,42]],
+      [[145,8],[82,18],[128,42]]
+    ];
+    stripes.forEach(poly => {
+      g.beginPath();
+      poly.forEach((pt, idx) => idx === 0 ? g.moveTo(pt[0], pt[1]) : g.lineTo(pt[0], pt[1]));
+      g.closePath();
+      g.fill();
+    });
+
+    // Glowing cyber eyes
+    g.fillStyle = '#22d3ee';
+    g.shadowColor = '#22d3ee';
+    g.shadowBlur = 18;
+    g.beginPath(); g.moveTo(-88, -18); g.lineTo(-36, -6); g.lineTo(-72, 12); g.closePath(); g.fill();
+    g.beginPath(); g.moveTo(88, -18); g.lineTo(36, -6); g.lineTo(72, 12); g.closePath(); g.fill();
+    g.shadowBlur = 0;
+
+    // Nose & Fierce Mouth
+    g.fillStyle = '#0f172a';
+    g.beginPath(); g.moveTo(-26, 48); g.lineTo(26, 48); g.lineTo(0, 76); g.closePath(); g.fill();
+    g.beginPath(); g.moveTo(-58, 108); g.lineTo(0, 86); g.lineTo(58, 108); g.lineTo(38, 142); g.lineTo(-38, 142); g.closePath(); g.fill();
+
+    // Fangs
+    g.fillStyle = '#ffffff';
+    g.beginPath(); g.moveTo(-42, 102); g.lineTo(-26, 102); g.lineTo(-34, 128); g.closePath(); g.fill();
+    g.beginPath(); g.moveTo(42, 102); g.lineTo(26, 102); g.lineTo(34, 128); g.closePath(); g.fill();
+    g.restore();
+
+    // Typography Banner
+    g.fillStyle = '#ffffff';
+    g.font = '900 44px "Plus Jakarta Sans", Arial Black, sans-serif';
+    g.textAlign = 'center';
+    g.fillText('CYBER TIGER', 380, 650);
+    g.fillStyle = '#22d3ee';
+    g.font = '800 20px "Plus Jakarta Sans", Arial, sans-serif';
+    g.fillText('R•CODE DTF EDITION', 380, 684);
+
+    const img = new Image();
+    img.onload = () => {
+      state.img = img;
+      state.wandPoint = null;
+      $('dropLabel').textContent = 'Sampel Cyber Tiger R•CODE (760 × 760 px)';
+      scheduleRender();
+    };
+    img.src = c.toDataURL('image/png');
+  }
+
+  function loadBlob(blob) {
+    if (!blob || !/^image\//.test(blob.type)) return;
+    const url = URL.createObjectURL(blob);
+    const img = new Image();
+    img.onload = () => {
+      state.img = img;
+      state.wandPoint = null;
+      $('dropLabel').textContent = (blob.name || 'Gambar Tempel') + ' (' + img.naturalWidth + ' × ' + img.naturalHeight + ' px)';
+      scheduleRender();
+    };
+    img.src = url;
+  }
+
+  // Dropzone & Paste Events
+  $('drop').onclick = () => $('fileInput').click();
+  $('drop').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('fileInput').click(); } };
+  $('fileInput').onchange = e => loadBlob(e.target.files[0]);
+  ['dragover', 'dragenter'].forEach(ev => $('drop').addEventListener(ev, e => { e.preventDefault(); $('drop').classList.add('over'); }));
+  ['dragleave', 'drop'].forEach(ev => $('drop').addEventListener(ev, e => { e.preventDefault(); $('drop').classList.remove('over'); }));
+  $('drop').addEventListener('drop', e => loadBlob(e.dataTransfer.files[0]));
+  window.addEventListener('paste', e => {
+    if (!e.clipboardData) return;
+    for (const item of e.clipboardData.items) {
+      if (item.type.startsWith('image/')) {
+        loadBlob(item.getAsFile());
+        break;
+      }
+    }
+  });
+  $('btnSample').onclick = loadDefaultSample;
+
+  // Upscale & Physical Size Controls
+  function setPressed(sel, attr, val) {
+    document.querySelectorAll(sel).forEach(el => el.setAttribute('aria-pressed', String(el.dataset[attr] === val)));
+  }
+
+  document.querySelectorAll('#upscaleChips .chip').forEach(btn => {
+    btn.onclick = () => {
+      setPressed('#upscaleChips .chip', 'up', btn.dataset.up);
+      if (!state.img) return;
+      const dpi = clamp(+$('dpi').value || 300, 72, 1200);
+      const targetPx = {
+        orig: state.img.naturalWidth,
+        '2k': 2048,
+        '4k': 4096,
+        '5k': 5120
+      }[btn.dataset.up] || 2048;
+      $('cm').value = ((targetPx / dpi) * 2.54).toFixed(1);
+      scheduleRender();
+    };
+  });
+
+  document.querySelectorAll('#sizeChips [data-cm]').forEach(btn => {
+    btn.onclick = () => { $('cm').value = btn.dataset.cm; scheduleRender(); };
+  });
+  document.querySelectorAll('#sizeChips [data-dpi]').forEach(btn => {
+    btn.onclick = () => { $('dpi').value = btn.dataset.dpi; scheduleRender(); };
+  });
+
+  // AI Enhancement Presets
+  document.querySelectorAll('#aiPresets .chip').forEach(btn => {
+    btn.onclick = () => {
+      setPressed('#aiPresets .chip', 'ai', btn.dataset.ai);
+      const map = {
+        dtf: [45, 25, 20, 10],
+        anime: [70, 40, 25, 15],
+        photo: [35, 20, 15, 20],
+        off: [0, 0, 0, 0]
+      }[btn.dataset.ai];
+      if (map) {
+        $('sharp').value = map[0];
+        $('clarity').value = map[1];
+        $('vibrance').value = map[2];
+        $('denoise').value = map[3];
+        syncLabels();
+        scheduleRender();
+      }
+    };
+  });
+
+  // Background Removal / Knockout
+  const koDescriptions = {
+    none: 'Mempertahankan warna dan transparansi asli gambar.',
+    auto: 'Menghapus latar belakang solid secara otomatis dari tepi luar gambar.',
+    wand: 'Klik langsung bagian gambar di kanvas pratinjau untuk menghapus warna tersebut.',
+    black: 'Menghilangkan piksel hitam agar tinta tidak menumpuk di atas kaos hitam.',
+    white: 'Menghilangkan piksel putih agar desain menyatu alami di atas kaos putih.'
+  };
+
+  document.querySelectorAll('#koChips .chip').forEach(btn => {
+    btn.onclick = () => {
+      state.ko = btn.dataset.ko;
+      setPressed('#koChips .chip', 'ko', state.ko);
+      $('koHint').textContent = koDescriptions[state.ko] || '';
+      $('wandBanner').style.display = state.ko === 'wand' ? 'block' : 'none';
+      $('outCanvas').style.cursor = state.ko === 'wand' ? 'crosshair' : 'default';
+      if (state.ko === 'black') setShirt('#111111');
+      if (state.ko === 'white') setShirt('#ffffff');
+      scheduleRender();
+    };
+  });
+
+  // Magic Wand click on canvas
+  $('outCanvas').addEventListener('click', e => {
+    if (state.ko !== 'wand' || !state.img) return;
+    const rect = $('outCanvas').getBoundingClientRect();
+    const rx = clamp((e.clientX - rect.left) / rect.width, 0, 1);
+    const ry = clamp((e.clientY - rect.top) / rect.height, 0, 1);
+    state.wandPoint = { rx, ry };
+    scheduleRender();
+  });
+
+  // Raster Halftone Presets
+  document.querySelectorAll('#rasterPresets .pcard').forEach(btn => {
+    btn.onclick = () => {
+      state.preset = btn.dataset.p;
+      setPressed('#rasterPresets .pcard', 'p', state.preset);
+      const p = PRESETS[state.preset];
+      if (p.m === 'dot') {
+        $('lpi').value = p.lpi;
+        $('ang').value = p.ang;
+        $('shape').value = p.shape;
+      }
+      scheduleRender();
+    };
+  });
+
+  // Inputs listener
+  function syncLabels() {
+    $('sharpV').textContent = $('sharp').value + '%';
+    $('clarityV').textContent = $('clarity').value + '%';
+    $('vibranceV').textContent = $('vibrance').value + '%';
+    $('denoiseV').textContent = $('denoise').value + '%';
+    $('reachV').textContent = $('reach').value + '%';
+    $('vecColorsV').textContent = $('vecColors').value + ' Warna';
+  }
+  ['cm', 'dpi', 'sharp', 'clarity', 'vibrance', 'denoise', 'reach', 'lpi', 'ang', 'shape', 'vecColors'].forEach(id => {
+    $(id).addEventListener('input', () => {
+      syncLabels();
+      scheduleRender();
+    });
+  });
+
+  // Preview Mode, Shirt Swatches, Zoom & Split Drag
+  document.querySelectorAll('[data-view]').forEach(btn => {
+    btn.onclick = () => {
+      state.view = btn.dataset.view;
+      setPressed('[data-view]', 'view', state.view);
+      updateSplitUI();
+    };
+  });
+
+  function setShirt(color) {
+    state.shirt = color;
+    $('frame').style.background = color === 'transparent' ? 'transparent' : color;
+    if (color.startsWith('#')) $('shirtPicker').value = color;
+    document.querySelectorAll('.swatch').forEach(s => s.setAttribute('aria-pressed', String(s.dataset.shirt === color)));
+  }
+  document.querySelectorAll('.swatch').forEach(btn => {
+    btn.onclick = () => setShirt(btn.dataset.shirt);
+  });
+  $('shirtPicker').oninput = e => setShirt(e.target.value);
+
+  function applyZoom() {
+    const z = (+$('zoom').value || 100) / 100;
+    $('zoomV').textContent = Math.round(z * 100) + '%';
+    const baseW = Math.max(120, ($('viewport').clientWidth - 48) * 0.85);
+    const w = Math.round(baseW * z);
+    $('outCanvas').style.width = w + 'px';
+    $('origCanvas').style.width = w + 'px';
+    const svgEl = $('svgHolder').querySelector('svg');
+    if (svgEl) svgEl.style.width = w + 'px';
+    updateSplitUI();
+  }
+  $('zoom').oninput = applyZoom;
+  window.addEventListener('resize', applyZoom);
+
+  function updateSplitUI() {
+    const w = $('outCanvas').offsetWidth || 300;
+    if (state.view === 'split') {
+      $('origLayer').style.display = 'block';
+      $('splitLine').style.display = 'block';
+      const cut = Math.round(w * state.split);
+      $('origLayer').style.width = cut + 'px';
+      $('splitLine').style.left = cut + 'px';
+    } else if (state.view === 'before') {
+      $('origLayer').style.display = 'block';
+      $('origLayer').style.width = w + 'px';
+      $('splitLine').style.display = 'none';
+    } else {
+      $('origLayer').style.display = 'none';
+      $('splitLine').style.display = 'none';
+    }
+  }
+
+  let draggingSplit = false;
+  $('splitLine').addEventListener('pointerdown', e => { draggingSplit = true; e.preventDefault(); });
+  window.addEventListener('pointerup', () => { draggingSplit = false; });
+  window.addEventListener('pointermove', e => {
+    if (!draggingSplit) return;
+    const rect = $('frame').getBoundingClientRect();
+    state.split = clamp((e.clientX - rect.left) / rect.width, 0.02, 0.98);
+    updateSplitUI();
+  });
+
+  // Vector Preview Toggle
+  $('btnVecPreview').onclick = () => {
+    state.vecMode = !state.vecMode;
+    $('btnVecPreview').setAttribute('aria-pressed', String(state.vecMode));
+    $('outCanvas').style.display = state.vecMode ? 'none' : 'block';
+    $('svgHolder').style.display = state.vecMode ? 'block' : 'none';
+    if (state.vecMode) buildVectorSVG();
+    applyZoom();
+  };
+
+  function scheduleRender() {
+    clearTimeout(state.timer);
+    $('busyBadge').style.display = 'block';
+    state.timer = setTimeout(() => requestAnimationFrame(renderPipeline), 90);
+  }
+
+  // Core Image Processing Pipeline
+  function renderPipeline() {
+    const im = state.img;
+    if (!im) return;
+
+    const cm = clamp(+$('cm').value || 21, 1, 100);
+    const dpi = clamp(+$('dpi').value || 300, 72, 1200);
+    let W = Math.round((cm / 2.54) * dpi);
+    let H = Math.round((W * im.naturalHeight) / im.naturalWidth);
+    let note = '';
+
+    // 36 MP browser protection
+    const maxPixels = 36e6;
+    if (W * H > maxPixels) {
+      const k = Math.sqrt(maxPixels / (W * H));
+      W = Math.round(W * k);
+      H = Math.round(H * k);
+      note = ' (dibatasi 36MP)';
+    }
+
+    // Working resolution capped for instant smooth UI response while export scales cleanly
+    const previewMax = 1400;
+    const scale = Math.min(1, previewMax / Math.max(W, H));
+    const pW = Math.max(32, Math.round(W * scale));
+    const pH = Math.max(32, Math.round(H * scale));
+
+    const outC = $('outCanvas');
+    const origC = $('origCanvas');
+    outC.width = origC.width = pW;
+    outC.height = origC.height = pH;
+
+    const oCtx = origC.getContext('2d');
+    oCtx.drawImage(im, 0, 0, pW, pH);
+
+    const work = document.createElement('canvas');
+    work.width = pW;
+    work.height = pH;
+    const wCtx = work.getContext('2d', { willReadFrequently: true });
+    wCtx.drawImage(im, 0, 0, pW, pH);
+
+    const imgData = wCtx.getImageData(0, 0, pW, pH);
+    const px = imgData.data;
+
+    // 1. AI Enhancement (Denoise + Sharpen/Clarity + Vibrance)
+    const sharpAmt = (+$('sharp').value || 0) / 100;
+    const clarityAmt = (+$('clarity').value || 0) / 100;
+    const vibAmt = (+$('vibrance').value || 0) / 100;
+    const denoiseAmt = (+$('denoise').value || 0) / 100;
+
+    if (sharpAmt > 0 || clarityAmt > 0 || denoiseAmt > 0) {
+      const srcCopy = new Uint8ClampedArray(px);
+      const amount = sharpAmt * 1.15 + clarityAmt * 0.65 - denoiseAmt * 0.35;
+      for (let y = 1; y < pH - 1; y++) {
+        for (let x = 1; x < pW - 1; x++) {
+          const i = (y * pW + x) * 4;
+          for (let c = 0; c < 3; c++) {
+            const center = srcCopy[i + c];
+            const avg = (
+              srcCopy[i - 4 + c] +
+              srcCopy[i + 4 + c] +
+              srcCopy[i - pW * 4 + c] +
+              srcCopy[i + pW * 4 + c]
+            ) * 0.25;
+            const base = denoiseAmt > 0.2 ? center * (1 - denoiseAmt * 0.4) + avg * (denoiseAmt * 0.4) : center;
+            px[i + c] = clamp(Math.round(base + (center - avg) * amount), 0, 255);
+          }
+        }
+      }
+    }
+
+    if (vibAmt > 0) {
+      for (let i = 0; i < px.length; i += 4) {
+        const r = px[i], g = px[i + 1], b = px[i + 2];
+        const mx = Math.max(r, g, b);
+        const avg = (r + g + b) / 3;
+        const amt = ((Math.abs(mx - avg) / 127) * -1 + 1) * vibAmt * 0.85;
+        px[i] = clamp(Math.round(r + (mx - r) * amt), 0, 255);
+        px[i + 1] = clamp(Math.round(g + (mx - g) * amt), 0, 255);
+        px[i + 2] = clamp(Math.round(b + (mx - b) * amt), 0, 255);
+      }
+    }
+
+    // 2. Background Removal & Knockout Alpha Map
+    const reach = (+$('reach').value || 0) / 100;
+    const feather = 0.08;
+    const A = new Float32Array(pW * pH);
+
+    if (state.ko === 'auto' || (state.ko === 'wand' && state.wandPoint)) {
+      // Flood-fill / color region knockout
+      const tol = Math.max(12, Math.round(reach * 255 * 1.4));
+      let seedR = px[0], seedG = px[1], seedB = px[2];
+      let startX = 0, startY = 0;
+      if (state.ko === 'wand' && state.wandPoint) {
+        startX = clamp(Math.round(state.wandPoint.rx * (pW - 1)), 0, pW - 1);
+        startY = clamp(Math.round(state.wandPoint.ry * (pH - 1)), 0, pH - 1);
+        const si = (startY * pW + startX) * 4;
+        seedR = px[si]; seedG = px[si + 1]; seedB = px[si + 2];
+      }
+
+      const visited = new Uint8Array(pW * pH);
+      const stack = [];
+      if (state.ko === 'auto') {
+        for (let x = 0; x < pW; x++) { stack.push(x); stack.push((pH - 1) * pW + x); }
+        for (let y = 0; y < pH; y++) { stack.push(y * pW); stack.push(y * pW + (pW - 1)); }
+      } else {
+        stack.push(startY * pW + startX);
+      }
+
+      while (stack.length) {
+        const idx = stack.pop();
+        if (visited[idx]) continue;
+        visited[idx] = 1;
+        const p = idx * 4;
+        const dist = Math.max(Math.abs(px[p] - seedR), Math.abs(px[p + 1] - seedG), Math.abs(px[p + 2] - seedB));
+        if (dist <= tol) {
+          A[idx] = 0;
+          const x = idx % pW, y = (idx / pW) | 0;
+          if (x > 0 && !visited[idx - 1]) stack.push(idx - 1);
+          if (x < pW - 1 && !visited[idx + 1]) stack.push(idx + 1);
+          if (y > 0 && !visited[idx - pW]) stack.push(idx - pW);
+          if (y < pH - 1 && !visited[idx + pW]) stack.push(idx + pW);
+        } else {
+          A[idx] = px[p + 3] / 255;
+        }
+      }
+      for (let i = 0; i < A.length; i++) {
+        if (!visited[i]) A[i] = px[i * 4 + 3] / 255;
+      }
+    } else {
+      const tg = state.ko === 'black' ? 0 : state.ko === 'white' ? 255 : -1;
+      for (let i = 0, p = 0; i < A.length; i++, p += 4) {
+        let a = px[p + 3] / 255;
+        if (tg >= 0) {
+          const dist = Math.max(Math.abs(px[p] - tg), Math.abs(px[p + 1] - tg), Math.abs(px[p + 2] - tg)) / 255;
+          a *= clamp((dist - reach) / feather, 0, 1);
+        }
+        A[i] = a;
+      }
+    }
+
+    // 3. Raster Halftone DTF (LPI Labs Engine)
+    const pr = PRESETS[state.preset];
+    const ctx = outC.getContext('2d');
+    ctx.clearRect(0, 0, pW, pH);
+
+    if (pr.m !== 'dot') {
+      for (let i = 0, p = 3; i < A.length; i++, p += 4) {
+        px[p] = Math.round((pr.m === 'solid' ? (A[i] > 0.5 ? 1 : 0) : A[i]) * 255);
+      }
+      ctx.putImageData(imgData, 0, 0);
+    } else {
+      const lpi = clamp(+$('lpi').value || 45, 10, 120);
+      const ang = ((+$('ang').value || 0) * Math.PI) / 180;
+      const shape = $('shape').value;
+      const effDpi = dpi * scale;
+      const cell = Math.max(2.2, effDpi / lpi);
+      const cs = Math.cos(ang), sn = Math.sin(ang);
+      const R = Math.hypot(pW, pH);
+      const n = Math.ceil(R / cell / 2) + 1;
+      const off = cell / 3;
+      const samp = (x, y) => {
+        x = clamp(Math.round(x), 0, pW - 1);
+        y = clamp(Math.round(y), 0, pH - 1);
+        return y * pW + x;
+      };
+
+      for (let v = -n; v <= n; v++) {
+        for (let u = -n; u <= n; u++) {
+          const x = pW / 2 + (u * cs - v * sn) * cell;
+          const y = pH / 2 + (u * sn + v * cs) * cell;
+          if (x < -cell || y < -cell || x > pW + cell || y > pH + cell) continue;
+
+          let r = 0, g = 0, b = 0, a = 0;
+          for (const q of [[0, 0], [off, 0], [-off, 0], [0, off], [0, -off]]) {
+            const idx = samp(x + q[0], y + q[1]);
+            r += px[idx * 4];
+            g += px[idx * 4 + 1];
+            b += px[idx * 4 + 2];
+            a += A[idx];
+          }
+          r /= 5; g /= 5; b /= 5; a /= 5;
+          if (a < 0.02) continue;
+
+          const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+          const t = state.ko === 'black' ? lum * 0.9 + 0.1 : state.ko === 'white' ? (1 - lum) * 0.9 + 0.1 : 1;
+          const cov = clamp(a * t, 0, 1);
+          if (cov < 0.02) continue;
+
+          ctx.fillStyle = 'rgb(' + (r | 0) + ',' + (g | 0) + ',' + (b | 0) + ')';
+          ctx.beginPath();
+          if (shape === 'round') {
+            ctx.arc(x, y, cell * 0.7071 * Math.sqrt(cov), 0, Math.PI * 2);
+          } else {
+            const s = cell * Math.sqrt(cov);
+            const h = s / 2;
+            const rot = ang + (shape === 'diamond' ? Math.PI / 4 : 0);
+            const c = Math.cos(rot), z = Math.sin(rot);
+            ctx.moveTo(x + (-h * c + h * z), y + (-h * z - h * c));
+            ctx.lineTo(x + (h * c + h * z), y + (h * z - h * c));
+            ctx.lineTo(x + (h * c - h * z), y + (h * z + h * c));
+            ctx.lineTo(x + (-h * c - h * z), y + (-h * z + h * c));
+          }
+          ctx.fill();
+        }
+      }
+    }
+
+    setShirt(state.shirt);
+    $('specText').textContent = W + ' × ' + H + ' px • ' + cm + ' × ' + ((cm * H) / W).toFixed(1) + ' cm @ ' + dpi + ' DPI' + note;
+    if (state.vecMode) buildVectorSVG();
+    applyZoom();
+    $('busyBadge').style.display = 'none';
+  }
+
+  // Vector SVG Tracer (K-Means Run-Length Contours)
+  function buildVectorSVG() {
+    const src = $('outCanvas');
+    const vw = 220;
+    const vh = Math.max(40, Math.round((vw * src.height) / src.width));
+    const c = document.createElement('canvas');
+    c.width = vw; c.height = vh;
+    const ctx = c.getContext('2d');
+    ctx.drawImage(src, 0, 0, vw, vh);
+    const data = ctx.getImageData(0, 0, vw, vh).data;
+
+    const k = clamp(+$('vecColors').value || 6, 2, 12);
+    const palette = [];
+    for (let i = 0; i < k; i++) {
+      const idx = Math.floor((i / k) * (vw * vh)) * 4;
+      palette.push([data[idx] || 30, data[idx + 1] || 30, data[idx + 2] || 30]);
+    }
+
+    // 4 quick K-Means iterations
+    for (let iter = 0; iter < 4; iter++) {
+      const sums = Array.from({ length: k }, () => [0, 0, 0, 0]);
+      for (let i = 0; i < data.length; i += 4) {
+        if (data[i + 3] < 90) continue;
+        let best = 0, bestD = 1e9;
+        for (let j = 0; j < k; j++) {
+          const dr = data[i] - palette[j][0];
+          const dg = data[i + 1] - palette[j][1];
+          const db = data[i + 2] - palette[j][2];
+          const d = dr * dr + dg * dg + db * db;
+          if (d < bestD) { bestD = d; best = j; }
+        }
+        sums[best][0] += data[i];
+        sums[best][1] += data[i + 1];
+        sums[best][2] += data[i + 2];
+        sums[best][3]++;
+      }
+      for (let j = 0; j < k; j++) {
+        if (sums[j][3] > 0) {
+          palette[j] = [
+            Math.round(sums[j][0] / sums[j][3]),
+            Math.round(sums[j][1] / sums[j][3]),
+            Math.round(sums[j][2] / sums[j][3])
+          ];
+        }
+      }
+    }
+
+    const paths = Array.from({ length: k }, () => []);
+    for (let y = 0; y < vh; y++) {
+      let runCol = -1, runStart = 0;
+      for (let x = 0; x <= vw; x++) {
+        let best = -1;
+        if (x < vw) {
+          const i = (y * vw + x) * 4;
+          if (data[i + 3] >= 90) {
+            let bestD = 1e9;
+            for (let j = 0; j < k; j++) {
+              const dr = data[i] - palette[j][0];
+              const dg = data[i + 1] - palette[j][1];
+              const db = data[i + 2] - palette[j][2];
+              const d = dr * dr + dg * dg + db * db;
+              if (d < bestD) { bestD = d; best = j; }
+            }
+          }
+        }
+        if (best !== runCol) {
+          if (runCol >= 0) {
+            paths[runCol].push(`M${runStart} ${y}h${x - runStart}v1H${runStart}Z`);
+          }
+          runCol = best;
+          runStart = x;
+        }
+      }
+    }
+
+    let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vw} ${vh}" shape-rendering="crispEdges">`;
+    for (let j = 0; j < k; j++) {
+      if (paths[j].length) {
+        const hex = '#' + palette[j].map(v => v.toString(16).padStart(2, '0')).join('');
+        svg += `<path fill="${hex}" d="${paths[j].join('')}"/>`;
+      }
+    }
+    svg += '</svg>';
+    state.svgCache = svg;
+    $('svgHolder').innerHTML = svg;
+  }
+
+  function downloadSVG() {
+    if (!state.svgCache) buildVectorSVG();
+    const blob = new Blob([state.svgCache], { type: 'image/svg+xml;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'rcode-dtf-vector.svg';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }
+  $('btnDlSvg').onclick = downloadSVG;
+  $('btnDlSvgBar').onclick = downloadSVG;
+
+  // PNG Export with Physical DPI (pHYs) Metadata Chunk for RIP Software
+  function injectPngDpi(pngBuffer, dpi) {
+    const ppm = Math.round(dpi / 0.0254);
+    const src = new Uint8Array(pngBuffer);
+    const chunk = new Uint8Array(21);
+    const dv = new DataView(chunk.buffer);
+    dv.setUint32(0, 9);
+    chunk.set([112, 72, 89, 115], 4); // 'pHYs'
+    dv.setUint32(8, ppm);
+    dv.setUint32(12, ppm);
+    chunk[16] = 1; // meters
+
+    // CRC32
+    let crc = 0xffffffff;
+    for (let i = 4; i < 17; i++) {
+      crc ^= chunk[i];
+      for (let b = 0; b < 8; b++) crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0);
+    }
+    dv.setUint32(17, (crc ^ 0xffffffff) >>> 0);
+
+    const out = new Uint8Array(src.length + 21);
+    out.set(src.subarray(0, 33), 0);
+    out.set(chunk, 33);
+    out.set(src.subarray(33), 54);
+    return new Blob([out], { type: 'image/png' });
+  }
+
+  $('btnDlPng').onclick = () => {
+    const dpi = clamp(+$('dpi').value || 300, 72, 1200);
+    const cm = clamp(+$('cm').value || 21, 1, 100);
+    $('outCanvas').toBlob(async blob => {
+      if (!blob) return;
+      const buf = await blob.arrayBuffer();
+      const ripBlob = injectPngDpi(buf, dpi);
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(ripBlob);
+      a.download = `rcode-dtf-${cm}cm-${dpi}dpi.png`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    }, 'image/png');
+  };
+
+  // Boot default sample immediately
+  syncLabels();
+  loadDefaultSample();
+})();
+</script>
 </body>
 </html>

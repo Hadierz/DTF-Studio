@@ -1,0 +1,31 @@
+{
+  "name": "R•CODE DTF STUDIO",
+  "short_name": "R•CODE DTF",
+  "description": "Studio Sablon DTF Profesional oleh R•CODE — AI Upscale 5K, Hapus BG, Halftone LPI & Vector",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#e6ebf4",
+  "theme_color": "#4f46e5",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
