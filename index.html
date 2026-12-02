@@ -480,31 +480,53 @@ section.stage{
   inset:0;
   overflow:hidden;
   pointer-events:none;
+  will-change:clip-path;
+  clip-path:inset(0 50% 0 0);
+  -webkit-clip-path:inset(0 50% 0 0);
 }
 #splitLine{
   position:absolute;
   top:0;
   bottom:0;
-  width:2px;
-  background:#ffffff;
-  box-shadow:0 0 8px rgba(0,0,0,0.65);
+  left:0;
+  width:44px;
+  margin-left:-22px;
+  background:transparent;
   cursor:ew-resize;
   z-index:5;
+  touch-action:none;
+  will-change:transform;
+}
+#splitLine::before{
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:50%;
+  width:2px;
+  margin-left:-1px;
+  background:#ffffff;
+  box-shadow:0 0 8px rgba(0,0,0,0.75);
 }
 #splitHandle{
   position:absolute;
   top:50%;
   left:50%;
   transform:translate(-50%,-50%);
-  width:32px;
-  height:32px;
+  width:36px;
+  height:36px;
   border-radius:50%;
   background:var(--acc);
   color:#fff;
-  font:800 12px/32px inherit;
+  font:800 13px/32px inherit;
   text-align:center;
-  box-shadow:0 4px 12px rgba(0,0,0,0.35);
+  box-shadow:0 4px 14px rgba(0,0,0,0.4);
   border:2px solid #fff;
+  pointer-events:none;
+}
+.canvas-frame.split-active{
+  touch-action:none;
+  cursor:ew-resize;
 }
 #busyBadge{
   position:absolute;
@@ -844,7 +866,7 @@ section.stage{
           <div id="origLayer">
             <canvas id="origCanvas"></canvas>
           </div>
-          <div id="splitLine" style="left:50%">
+          <div id="splitLine">
             <div id="splitHandle">&#8596;</div>
           </div>
         </div>
@@ -1235,31 +1257,72 @@ section.stage{
   window.addEventListener('resize', applyZoom);
 
   function updateSplitUI() {
-    const w = $('outCanvas').offsetWidth || 300;
+    const w = $('outCanvas').offsetWidth || $('svgHolder').offsetWidth || 300;
+    const frame = $('frame');
     if (state.view === 'split') {
+      frame.classList.toggle('split-active', state.ko !== 'wand');
       $('origLayer').style.display = 'block';
       $('splitLine').style.display = 'block';
-      const cut = Math.round(w * state.split);
-      $('origLayer').style.width = cut + 'px';
-      $('splitLine').style.left = cut + 'px';
+      const rightInset = ((1 - state.split) * 100).toFixed(3) + '%';
+      const clipVal = 'inset(0 ' + rightInset + ' 0 0)';
+      $('origLayer').style.clipPath = clipVal;
+      $('origLayer').style.webkitClipPath = clipVal;
+      const cut = w * state.split;
+      $('splitLine').style.transform = 'translate3d(' + cut.toFixed(1) + 'px, 0, 0)';
     } else if (state.view === 'before') {
+      frame.classList.remove('split-active');
       $('origLayer').style.display = 'block';
-      $('origLayer').style.width = w + 'px';
+      $('origLayer').style.clipPath = 'inset(0 0% 0 0)';
+      $('origLayer').style.webkitClipPath = 'inset(0 0% 0 0)';
       $('splitLine').style.display = 'none';
     } else {
+      frame.classList.remove('split-active');
       $('origLayer').style.display = 'none';
       $('splitLine').style.display = 'none';
     }
   }
 
   let draggingSplit = false;
-  $('splitLine').addEventListener('pointerdown', e => { draggingSplit = true; e.preventDefault(); });
-  window.addEventListener('pointerup', () => { draggingSplit = false; });
-  window.addEventListener('pointermove', e => {
-    if (!draggingSplit) return;
-    const rect = $('frame').getBoundingClientRect();
-    state.split = clamp((e.clientX - rect.left) / rect.width, 0.02, 0.98);
+  let splitRect = null;
+  let splitRaf = 0;
+  let pendingClientX = 0;
+
+  function applySplitDrag() {
+    splitRaf = 0;
+    if (!draggingSplit || !splitRect || splitRect.width <= 0) return;
+    state.split = clamp((pendingClientX - splitRect.left) / splitRect.width, 0.01, 0.99);
     updateSplitUI();
+  }
+
+  function startSplitDrag(e) {
+    if (state.view !== 'split') return;
+    if (state.ko === 'wand' && e.currentTarget === $('frame')) return;
+    draggingSplit = true;
+    splitRect = $('frame').getBoundingClientRect();
+    pendingClientX = e.clientX;
+    try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {}
+    applySplitDrag();
+    e.preventDefault();
+  }
+
+  function moveSplitDrag(e) {
+    if (!draggingSplit) return;
+    pendingClientX = e.clientX;
+    if (!splitRaf) splitRaf = requestAnimationFrame(applySplitDrag);
+  }
+
+  function endSplitDrag(e) {
+    if (!draggingSplit) return;
+    draggingSplit = false;
+    splitRect = null;
+    try { e.currentTarget.releasePointerCapture(e.pointerId); } catch (err) {}
+  }
+
+  [$('splitLine'), $('frame')].forEach(el => {
+    el.addEventListener('pointerdown', startSplitDrag);
+    el.addEventListener('pointermove', moveSplitDrag);
+    el.addEventListener('pointerup', endSplitDrag);
+    el.addEventListener('pointercancel', endSplitDrag);
   });
 
   // Vector Preview Toggle
